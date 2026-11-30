@@ -293,6 +293,43 @@ table.noten{width:auto;min-width:240px}
 .kachel.haupt .mini-castra{position:absolute;right:14px;bottom:12px;display:grid;grid-template-columns:repeat(4,14px);gap:3px}
 .kachel.haupt .mini-castra i{height:14px;background:rgba(240,216,138,.25);border-radius:2px}
 .kachel.haupt .mini-castra i:nth-child(1),.kachel.haupt .mini-castra i:nth-child(2),.kachel.haupt .mini-castra i:nth-child(6),.kachel.haupt .mini-castra i:nth-child(10),.kachel.haupt .mini-castra i:nth-child(13),.kachel.haupt .mini-castra i:nth-child(14),.kachel.haupt .mini-castra i:nth-child(15){background:var(--gold)}
+/* Meteor auf das Kapitol (30.11.2026) */
+.kachel.haupt.meteor-kachel{background:linear-gradient(180deg,#1E1A2E 0%,#3D3435 100%);border-color:#1E1A2E}
+.kachel.haupt .mini-meteor{position:absolute;right:18px;top:12px;bottom:10px;width:96px}
+.kachel.haupt .mini-meteor i{position:absolute;width:13px;height:13px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#FFF4C2,#F0B04A 50%,#B5481E);box-shadow:0 0 10px 2px rgba(240,140,60,.6)}
+.kachel.haupt .mini-meteor i::after{content:"";position:absolute;left:50%;bottom:10px;width:3px;height:28px;transform:translateX(-50%);background:linear-gradient(180deg,transparent,rgba(240,176,74,.75));border-radius:2px}
+.kachel.haupt .mini-meteor i:nth-child(1){left:4px;top:30px}.kachel.haupt .mini-meteor i:nth-child(2){left:42px;top:62px}.kachel.haupt .mini-meteor i:nth-child(3){left:78px;top:38px}
+.met-kopf{display:flex;gap:8px;align-items:stretch}
+.met-ein{flex:1;min-width:0;font:600 1.15rem/1.2 var(--f-ui);padding:12px 14px;border:2px solid var(--gold);border-radius:var(--r);background:var(--weiss);color:var(--tinte)}
+.met-ein.wackel{animation:met-wackel .35s;border-color:var(--err)}
+@keyframes met-wackel{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.met-rueck{min-height:1.5em;color:var(--stein-2)}
+.met-rueck.ok{color:var(--ok)}
+.met-rueck.no{color:var(--err)}
+.met-feld{position:relative;height:420px;border-radius:var(--r);overflow:hidden;touch-action:manipulation;
+  background:radial-gradient(ellipse at 50% 112%,rgba(201,164,77,.35) 0%,transparent 45%),linear-gradient(180deg,#120F24 0%,#28203D 62%,#4A3346 100%)}
+.met-feld.bebt{animation:met-bebt .4s}
+@keyframes met-bebt{20%{transform:translate(-5px,2px)}40%{transform:translate(5px,-2px)}60%{transform:translate(-3px,1px)}80%{transform:translate(3px,0)}}
+.met-sterne{position:absolute;inset:0;pointer-events:none;opacity:.8;background-image:
+  radial-gradient(1.5px 1.5px at 8% 14%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 23% 40%,#fff 50%,transparent 51%),
+  radial-gradient(1.5px 1.5px at 41% 9%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 57% 31%,#fff 50%,transparent 51%),
+  radial-gradient(1.5px 1.5px at 73% 18%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 88% 44%,#fff 50%,transparent 51%),
+  radial-gradient(1px 1px at 15% 66%,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 94% 7%,#fff 50%,transparent 51%),
+  radial-gradient(1px 1px at 66% 58%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 33% 76%,#fff 50%,transparent 51%)}
+.met{position:absolute;top:0;max-width:30%;padding:7px 13px;border-radius:999px;z-index:2;text-align:center;line-height:1.15;word-break:break-word;will-change:transform;
+  background:radial-gradient(circle at 30% 30%,#FFF4C2 0%,#F0B04A 45%,#B5481E 100%);color:#2A1408;font-size:1.08rem;box-shadow:0 0 18px 4px rgba(240,140,60,.5)}
+.met::before{content:"";position:absolute;left:50%;bottom:100%;width:7px;height:64px;transform:translateX(-50%);background:linear-gradient(180deg,transparent,rgba(240,176,74,.7));border-radius:4px}
+.met .lat{font-weight:700}
+.met.platzt{animation:met-platzt .45s forwards}
+@keyframes met-platzt{to{opacity:0;filter:brightness(2.2);box-shadow:0 0 40px 22px rgba(255,220,140,.8)}}
+.met-kapitol{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:min(70%,340px);height:62px;display:grid;grid-template-rows:16px 1fr 8px;z-index:1}
+.met-giebel{background:#E9D9AE;clip-path:polygon(0 100%,50% 0,100% 100%)}
+.met-saeulen{display:flex;justify-content:space-around;align-items:end;padding:0 8%}
+.met-saeulen i{width:11%;height:100%;background:linear-gradient(90deg,#BFA875,#F7EDD8,#BFA875);transition:height .4s,background .4s}
+.met-saeulen i.kaputt{height:30%;background:#6B5B55}
+.met-basis{background:#E9D9AE}
+.met-feld .ruf{top:30%}
+.met-ende{position:absolute;inset:0;display:grid;place-items:center;background:rgba(18,15,36,.6);z-index:5;padding:14px;overflow:auto}
 </style></head><body>
 <header class="kopf"><div class="kopf-in"><div class="marke">Cista<small>Lateinkiste</small></div><div class="wer" id="wer"></div></div></header>
 <main id="main"></main>
@@ -513,7 +550,7 @@ const CFG = {
   zielVokFaktor: 2,         // jede Wochenkarte etwa zweimal
   zielVokMax: 60,           // höchstens so viele Vokabel-Antworten als Wochenziel
   vorlageLektion: 16,
-  fassung: '23.11.2026 · 23:50'   // wird im Tab „Kurs“ und bei Fehlermeldungen angezeigt
+  fassung: '01.12.2026 · 00:30'   // wird im Tab „Kurs“ und bei Fehlermeldungen angezeigt
 };
 
 /* ---------- Hilfsfunktionen ---------- */
@@ -559,6 +596,7 @@ function vorlageDeck(l = CFG.vorlageLektion) {
 }
 // L. 16 in der Reihenfolge des Lernwortschatzes (= Reihenfolge im Lektionstext), ohne Eigennamen
 function wortSatz(name) {
+  if (WDH_LISTEN[name]) { const li = listeAus(name)[0]; return li ? li.ids : []; }   // ganze Wiederholungsliste als Wochenwortschatz (Woche 7)
   const w = V.filter(v => v.l === 16 && !v.f.includes('e')); const pos = lat => w.findIndex(v => v.lat === lat);
   if (name === 'z0') return w.slice(0, pos('quī') + 1).map(v => v.i);                          // Z. 1–8 + quī
   if (name === 'z1') return w.slice(0, pos('pūnīre') + 1).map(v => v.i);                       // Z. 1–10
@@ -585,6 +623,24 @@ const WDH_LISTEN = {
     [13, 'habitāre'], [13, 'ipse'], [13, 'post'],
     [14, 'occupāre'], [14, 'rēx'], [14, 'appellāre'],
     [15, 'mūtāre'], [15, 'iacere'], [15, 'in'], [15, 'cīvis']
+  ] },
+  // Woche 7 (Christoph, 30.11.2026): Wiederholung vor L. 17 – bekannte Wörter aus dem Lektionstext L. 17 „Cato in Asien“
+  // (ohne L. 16, ohne et, nōn, sed, esse, in, ad, Personalpronomen; auf Wunsch ohne servus, videt, nunc, tum, dīcere, amīcus; mit ē/ex und ā/ab)
+  c17: { label: 'Wiederholung für L. 17', quelle: 'Lektionstext L. 17 „Cato in Asien“', w: [
+    [1, 'ibī'], [1, 'nam'],
+    [2, 'vir'], [2, 'placēre'], [2, 'statim'], [2, 'itaque'], [2, 'dēbēre'],
+    [3, 'certē'], [3, 'dēlectāre'], [3, 'agere'], [3, 'iam'], [3, 'parāre'],
+    [4, 'nōlī, nōlīte'],
+    [5, 'monumentum'], [5, 'cupere'], [5, 'magnus'], [5, 'dōnum'], [5, 'homō'], [5, 'aureus'], [5, 'praebēre'], [5, 'profectō'], [5, 'accēdere'],
+    [6, 'gaudium'], [6, 'tangere'], [6, 'meus, tuus, noster, vester'],
+    [7, 'cum'], [7, 'ē, ex'], [7, 'ā, ab'], [7, 'accipere'], [7, 'cōgitāre'], [7, 'at'], [7, 'vōx'],
+    [8, 'petere'], [8, 'mittere'], [8, 'vīvere'],
+    [10, 'quondam'],
+    [11, 'quia'], [11, 'urbs'], [11, 'tunc'], [11, 'ūnus'], [11, 'hic'], [11, 'dōnāre'], [11, 'īra'], [11, 'ille'], [11, 'monēre'], [11, 'inquit'],
+    [12, 'cum'],
+    [13, 'cōgnōscere'], [13, 'exīre'],
+    [14, 'rēgnum'], [14, 'regere'], [14, 'rēx'],
+    [15, 'probus'], [15, 'populus'], [15, 'sēdēs']
   ] }
 };
 function listeAus(key) {
@@ -606,7 +662,9 @@ const PLAN = [
   { n: 5, ab: '2026-11-17', bis: '2026-11-23', titel: 'Woche 5 · Wiederholung', woerter: 'alle', wtext: 'alle Wörter L. 16 (Wiederholung, keine neuen)', themen: ['f16', 'p16', 'r16'], wdh: 0 },
   // Woche 6 (Christoph, 23.11.2026): keine Abfrage, nur für die Klassenarbeit am 30.11. – alle Wörter L. 16 + Wiederholungsvokabular aus dem Übungstext;
   // Verbformen aller Zeiten (Aktiv und Passiv) bestimmen und übersetzen; Relativpronomen vor allem bestimmen und übersetzen
-  { n: 6, ab: '2026-11-24', bis: '2026-11-30', titel: 'Woche 6 · Klassenarbeit', woerter: 'alle', wtext: 'alle Wörter L. 16 + Wiederholungsvokabular aus dem Übungstext (Rubrik zum Auswählen)', themen: ['z16', 'r16', 'f16'], wdh: 0, ka: true, liste: 'ka16' }
+  { n: 6, ab: '2026-11-24', bis: '2026-11-30', titel: 'Woche 6 · Klassenarbeit', woerter: 'alle', wtext: 'alle Wörter L. 16 + Wiederholungsvokabular aus dem Übungstext (Rubrik zum Auswählen)', themen: ['z16', 'r16', 'f16'], wdh: 0, ka: true, liste: 'ka16' },
+  // Woche 7 (Christoph, 30.11.2026): noch nicht in L. 17 – Wiederholung der 55 bekannten Wörter aus dem Lektionstext L. 17; Abfrage nur Vokabeln
+  { n: 7, ab: '2026-12-01', bis: '2026-12-07', titel: 'Woche 7 · Wiederholung für L. 17', woerter: 'c17', wtext: '55 bekannte Wörter aus dem Lektionstext L. 17 „Cato in Asien“ (Wiederholung aus L. 1–15, keine neuen)', themen: [], wdh: 0, wl: true }
 ];
 // Zusatz-Wiederholung, z. B. '15+1-4' -> [{label:'L. 15', ids}, {label:'L. 1–4', ids}]
 function extraAus(txt) {
@@ -960,7 +1018,8 @@ function bedeutungen(v) {
 // Ergebnis: 'ok' (richtig) · 'pr' (Lehrkraft prüft) · 'no' (falsch oder leer)
 function bedeutungPruefen(vi, txt) {
   const v = V[vi]; const teile = antwortTeile(txt); if (!teile.length) return 'no';
-  const b = bedeutungen(v);
+  // Wiederholungswoche: alle gelernten Bedeutungen zählen sicher (auch die ältere bei monēre, inquit)
+  const b = (typeof S !== 'undefined' && S && S.deck && S.deck.wl) ? { neu: deTeile(v.de), alt: [] } : bedeutungen(v);
   if (teile.some(x => b.neu.some(a => deGleich(x, a)))) return 'ok';
   if (teile.some(x => b.alt.some(a => deGleich(x, a)))) return 'pr';
   // eindeutig verwechselt: Bedeutung eines anderen Wortes der Lektion
@@ -984,6 +1043,7 @@ function formenFelder(v) {
   }
   if (v.t === 'n') {
     const m = g.match(/^([a-zA-Zāēīōūȳ]+)\s+([mfn]\.(?:\/[mfn]\.)?)/); if (!m) return null;
+    if (v.l < 7 && (m[1] === v.lat || /m$/.test(m[1]))) return null;   // L. S–6: Lernform steht im Akkusativ (virum, hominem, dōnum), kein Genitiv
     return [{ lab: 'Genitiv', typ: 'la', loes: m[1] }, { lab: 'Genus', typ: 'genus', loes: m[2].split('/').map(x => GENUS[x]) }];
   }
   return null;
@@ -1496,7 +1556,7 @@ function pflichtHTML() {
     <div class="feld"><label for="wdh-wahl">Vokabeln in Castra, Mauerbau, Schnellrunde, Karteikasten und Tipp-Training</label><select id="wdh-wahl">
     ${[['mix', 'Karten der Woche und Wiederholung gemischt'], ['woche', 'nur die Karten der Woche'], ...d.extra.map(g => [g.label, g.liste ? 'nur ' + g.label : 'nur Wiederholung ' + g.label])].map(([v, t]) => `<option value="${esc(v)}" ${(S.wdhWahl || 'mix') === v ? 'selected' : ''}>${esc(t)}</option>`).join('')}</select></div>` : '';
   return `<div class="tafel"><div class="kopfzeile"><div><span class="eyebrow">${d && d.ferien && gilt ? 'Das übst du bis zur Abfrage' : 'Das übst du diese Woche'}</span><h3 style="margin-top:4px">${titel}</h3></div><button class="knopf klein leer" data-akt="wocheScannen">Wochen-Code scannen</button></div>
-  ${zeile('Vokabeln', z.vok || 0, Math.min(CFG.zielVokMax, ids.length * CFG.zielVokFaktor), ids.length + ' Karten aus ' + lekName(lek) + (d ? '' : ', Vorlage'))}
+  ${zeile('Vokabeln', z.vok || 0, Math.min(CFG.zielVokMax, ids.length * CFG.zielVokFaktor), ids.length + (d && d.wl ? ' Wiederholungskarten aus L. 1–15' : ' Karten aus ' + lekName(lek)) + (d ? '' : ', Vorlage'))}
   ${th.map(t => zeile(THEMEN[t].name, z[t] || 0, CFG.zielThema, lekName(THEMEN[t].l))).join('')}
   ${wahl}
   <p class="small muted">Die Zahlen zählen deine beantworteten Aufgaben. Mauerbau, Schnellrunde und Grammatik-Training geben dir automatisch mehr von dem, was noch fehlt.</p></div>`;
@@ -1507,6 +1567,7 @@ RENDER.ueben = () => {
   <div class="kacheln">
     <button class="kachel haupt castra-kachel" data-akt="spielCastra"><b>Castra</b><span>Jede richtige Antwort bringt ein Bauteil fürs Römerlager. Volle Reihen werden geräumt – Sonderaufgaben laden das Katapult.</span><span class="mini-castra" aria-hidden="true">${'<i></i>'.repeat(16)}</span></button>
     <button class="kachel haupt" data-akt="spielMauer"><b>Mauerbau</b><span>Jede richtige Antwort setzt einen Stein in die Stadtmauer. Mit Zeitdruck und Bestenliste.</span><span class="mini-mauer" aria-hidden="true">${'<i></i>'.repeat(15)}</span></button>
+    <button class="kachel haupt meteor-kachel" data-akt="spielMeteor"><b>Meteor auf das Kapitol</b><span>Lateinische Wörter stürzen auf Rom. Tippe die Bedeutung ein, bevor sie einschlagen – genau wie in der Abfrage.</span><span class="mini-meteor" aria-hidden="true"><i></i><i></i><i></i></span></button>
     <button class="kachel" data-akt="schnellrunde"><b>Schnellrunde</b><span>10 gemischte Fragen aus deinen Vokabeln und der Grammatik der Woche.</span></button>
     <button class="kachel" data-akt="kartei"><b>Karteikasten</b><span>Karte umdrehen und selbst einschätzen. Was sitzt, wandert ins nächste Fach.</span></button>
     <button class="kachel" data-akt="tippTraining" style="grid-column:1/-1"><b>Tipp-Training · wie in der Abfrage</b><span>Bedeutungen, Stammformen bzw. Genitiv und Genus${aktiveThemen().includes('f16') ? ' und Formen des Relativpronomens' : ''} eintippen – genau so, wie es in der Montagsabfrage drankommt.</span></button>
@@ -1754,6 +1815,99 @@ function mauerEnde(fertig) {
   $('#m-frage').innerHTML = `<div class="tafel" style="text-align:center;justify-items:center"><span class="eyebrow">${fertig ? 'Die Mauer steht' : 'Spiel vorbei'}</span>
   <h2 class="num">${s.punkte} Punkte</h2><p>${fertig ? 'Rom ist sicher. Stark!' : 'Drei Fehler – die Baustelle ruht.'}${neu ? ' Neuer Bestwert!' : ''}</p>
   <div class="reihe" style="justify-content:center"><button class="knopf" data-akt="spielMauer">Neues Spiel</button><button class="knopf leer" data-akt="ovZu">Fertig</button></div></div>`;
+}
+
+/* ---------- Meteor auf das Kapitol (30.11.2026) ----------
+   Lateinische Wörter stürzen als Meteore auf das Kapitol. Wer die deutsche Bedeutung eintippt, bevor ein Meteor einschlägt,
+   zerstört ihn – geübt wird also genau das Abfrageformat (Bedeutung eintippen, Prüfung wie in der Abfrage).
+   Einschlag: eine Tempelsäule bricht, die Lösung wird gezeigt und das Wort kommt bald wieder. Vier Säulen = vier Einschläge. */
+const METEOR = { saeulen: 4, startSek: 13, minSek: 6, proStufe: 6, bahnen: [4, 36, 68] };
+const meteorTauglich = i => V[i] && deTeile(V[i].de).some(a => a.length <= 28);   // z. B. nōlī („zeigt an, dass …“) lässt sich nicht eintippen
+function meteorStarten() {
+  SITZ = { art: 'meteor', zuletzt: [], met: [], punkte: 0, saeulen: METEOR.saeulen, treffer: 0, serie: 0, stufe: 1, naechstIn: 600, bald: [], fehler: [], hs: S.meteorHs || 0, letzt: Date.now() };
+  ovOeffnen('Meteor auf das Kapitol');
+  $('#ov-inhalt').innerHTML = `<div class="met-kopf"><input id="met-ein" class="met-ein" type="text" placeholder="Bedeutung eintippen …" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="send" aria-label="Deutsche Bedeutung"><button class="knopf" data-akt="meteorLos">Los</button></div>
+  <div id="met-rueck" class="met-rueck small">Tippe die deutsche Bedeutung eines Meteors und drücke Enter. Eine Bedeutung genügt.</div>
+  <div class="spielwerte"><span>Punkte <span class="num" id="met-punkte">0</span></span><span>Stufe <span class="num" id="met-stufe">1</span></span><span class="muted">Bestwert <span class="num">${SITZ.hs}</span></span></div>
+  <div class="met-feld" id="met-feld"><div class="met-sterne"></div>
+    <div class="met-kapitol" aria-label="Kapitol"><div class="met-giebel"></div><div class="met-saeulen" id="met-saeulen">${'<i></i>'.repeat(METEOR.saeulen)}</div><div class="met-basis"></div></div></div>`;
+  const inp = $('#met-ein'); inp.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); meteorEingabe(); } };
+  $('#met-feld').onclick = () => { if (SITZ && !SITZ.vorbei) inp.focus(); };
+  inp.focus();
+  SITZ.timer = setInterval(meteorTick, 40);
+}
+// Spielfeld so hoch, dass der Tempel über der iPad-Tastatur sichtbar bleibt
+function meteorHoehe(feld) {
+  const vv = window.visualViewport; const unten = vv ? vv.height + vv.offsetTop : window.innerHeight;
+  const h = Math.round(Math.max(230, Math.min(460, unten - feld.getBoundingClientRect().top - 12)));
+  if (Math.abs(h - feld.clientHeight) > 6) feld.style.height = h + 'px';
+}
+function meteorTick() {
+  const s = SITZ; if (!s || s.art !== 'meteor' || s.vorbei) return;
+  const now = Date.now(); const dt = Math.min(200, now - s.letzt); s.letzt = now;
+  if (document.hidden) return;
+  const feld = $('#met-feld'); if (!feld) return;
+  if ((s.hz = (s.hz || 0) + 1) % 12 === 1) meteorHoehe(feld);
+  const ziel = Math.min(3, 1 + Math.floor((s.stufe - 1) / 2));   // Stufe 1–2: ein Meteor, 3–4: zwei, ab 5: drei
+  s.naechstIn -= dt;
+  if (s.met.length < ziel && s.naechstIn <= 0) { meteorNeu(feld); s.naechstIn = Math.max(1500, 4000 - s.stufe * 300); }
+  const boden = feld.clientHeight - 62;
+  s.met.forEach(m => { m.y += dt / (m.dauer * 1000); m.el.style.transform = `translateY(${Math.round(m.y * (boden - m.el.offsetHeight))}px)`; });
+  s.met.filter(m => m.y >= 1).forEach(meteorEinschlag);
+}
+function meteorNeu(feld) {
+  const s = SITZ; let id = null;
+  if (s.bald.length && (s.bald[0].ab <= s.treffer + s.fehler.length) && !s.met.some(m => m.id === s.bald[0].id)) id = s.bald.shift().id;
+  for (let k = 0; !id && k < 10; k++) { const x = vokZiehen(s.zuletzt); if (meteorTauglich(+x.slice(1)) && !s.met.some(m => m.id === x)) id = x; }
+  if (!id) return;
+  s.zuletzt = [id, ...s.zuletzt].slice(0, 6);
+  const frei = METEOR.bahnen.filter(b => !s.met.some(m => m.bahn === b && m.y < .5)); const bahn = pick(frei.length ? frei : METEOR.bahnen);
+  const v = V[+id.slice(1)]; const dauer = Math.max(METEOR.minSek, METEOR.startSek - (s.stufe - 1) * .9);
+  const el = document.createElement('div'); el.className = 'met'; el.style.left = (bahn + Math.random() * 4) + '%';
+  el.innerHTML = `<span class="lat">${esc(v.lat)}</span>`; feld.appendChild(el);
+  s.met.push({ id, vi: +id.slice(1), y: 0, dauer, el, bahn });
+}
+function meteorRueck(html, kl) { const r = $('#met-rueck'); if (r) { r.className = 'met-rueck small ' + (kl || ''); r.innerHTML = html; } }
+function meteorRuf(t) { const f = $('#met-feld'); if (!f) return; const r = document.createElement('div'); r.className = 'ruf'; r.textContent = t; f.appendChild(r); setTimeout(() => r.remove(), 1150); }
+function meteorEingabe() {
+  const s = SITZ; const inp = $('#met-ein'); if (!s || s.art !== 'meteor' || s.vorbei || !inp) return;
+  const txt = inp.value.trim(); if (!txt) return; inp.value = ''; inp.focus();
+  const m = [...s.met].sort((a, b) => b.y - a.y).find(x => bedeutungPruefen(x.vi, txt) === 'ok');   // der tiefste passende Meteor zuerst
+  if (!m) {
+    inp.classList.remove('wackel'); void inp.offsetWidth; inp.classList.add('wackel');
+    meteorRueck(`„${esc(txt)}“ passt zu keinem Meteor.`, 'no'); return;
+  }
+  s.met = s.met.filter(x => x !== m); m.el.classList.add('platzt'); setTimeout(() => m.el.remove(), 450);
+  protokoll(m.id, true);
+  s.treffer++; s.serie++;
+  const plus = 10 + Math.round((1 - m.y) * 10) + (s.serie >= 5 ? 5 : 0); s.punkte += plus;
+  const v = V[m.vi]; meteorRueck(`<b>Treffer +${plus}</b> · <span class="lat">${esc(v.lat)}</span>: ${esc(v.de)}`, 'ok');
+  if (s.serie > 0 && s.serie % 5 === 0) meteorRuf(`${s.serie} in Folge!`);
+  if (s.treffer % METEOR.proStufe === 0) { s.stufe++; $('#met-stufe').textContent = s.stufe; setTimeout(() => meteorRuf(`Stufe ${s.stufe}`), 300); }
+  $('#met-punkte').textContent = s.punkte;
+}
+function meteorEinschlag(m) {
+  const s = SITZ; s.met = s.met.filter(x => x !== m); m.el.remove();
+  protokoll(m.id, false); s.serie = 0; s.saeulen--;
+  if (!s.fehler.includes(m.id)) s.fehler.push(m.id);
+  s.bald.push({ id: m.id, ab: s.treffer + s.fehler.length + 2 });   // das Wort kommt bald wieder
+  const v = V[m.vi]; meteorRueck(`<b>Einschlag!</b> <span class="lat">${esc(v.lat)}</span> heißt: <b>${esc(v.de)}</b>`, 'no');
+  const f = $('#met-feld'); if (f) { f.classList.remove('bebt'); void f.offsetWidth; f.classList.add('bebt'); }
+  const sl = $$('#met-saeulen i'); const k = sl[METEOR.saeulen - 1 - s.saeulen]; if (k) k.classList.add('kaputt');
+  if (s.saeulen <= 0) meteorEnde();
+}
+function meteorEnde() {
+  const s = SITZ; if (!s) return; s.vorbei = true; clearInterval(s.timer);
+  s.met.forEach(m => m.el.remove()); s.met = [];
+  const neu = s.punkte > (S.meteorHs || 0); if (neu) { S.meteorHs = s.punkte; speichereS(); }
+  const inp = $('#met-ein'); if (inp) { inp.disabled = true; inp.blur(); }
+  const f = $('#met-feld'); if (!f) return;
+  const box = document.createElement('div'); box.className = 'met-ende';
+  box.innerHTML = `<div class="tafel" style="text-align:center;justify-items:center;max-width:440px"><span class="eyebrow">Das Kapitol ist gefallen</span>
+  <h2 class="num">${s.punkte} Punkte</h2><p>${s.treffer} Treffer · Stufe ${s.stufe}${neu ? ' · <b>Neuer Bestwert!</b>' : ''}</p>
+  ${s.fehler.length ? `<p class="small" style="text-align:left">Diese Wörter haben eingeschlagen – schau sie dir noch einmal an:<br>${s.fehler.map(id => { const v = V[+id.slice(1)]; return `<span class="lat">${esc(v.lat)}</span>: ${esc(v.de)}`; }).join('<br>')}</p>` : ''}
+  <div class="reihe" style="justify-content:center"><button class="knopf" data-akt="spielMeteor">Neues Spiel</button><button class="knopf leer" data-akt="ovZu">Fertig</button></div></div>`;
+  f.appendChild(box);
 }
 
 /* ---------- Castra: Bauteile ins Lager setzen (ab 3.11.2026) ----------
@@ -2211,11 +2365,11 @@ function abfrageTag(w) {
   return p && p.bis > naechster ? p.bis : naechster;
 }
 const ferienMoeglich = p => p && p.ferien && dkey() <= p.ferien.bis;
-function wahlZusammenfassung(w) { return `${w.ids.length} Wörter aus ${lekName(w.lek)} · ${w.themen.length} Grammatikthemen · ${w.wdh ? w.wdh + ' Wörter aus früheren Lektionen' : 'keine früheren Lektionen'}`; }
+function wahlZusammenfassung(w) { return `${w.ids.length} Wörter${w.ids.every(i => V[i] && V[i].l === w.lek) ? ' aus ' + lekName(w.lek) : ' aus der Wiederholungsliste'} · ${w.themen.length} Grammatikthemen · ${w.wdh ? w.wdh + ' Wörter aus früheren Lektionen' : 'keine früheren Lektionen'}`; }
 RENDER.verteilen = () => {
   const heute = dkey(); const w = wahlLaden(); store.set('wahl', w);
   const p = PLAN.find(x => x.n === w.plan), wk = abfrageTag(w);
-  const eintr = V.filter(v => v.l === w.lek && !v.f.includes('e'));
+  const eintr = [...w.ids.filter(i => V[i] && V[i].l !== w.lek).map(i => V[i]), ...V.filter(v => v.l === w.lek && !v.f.includes('e'))];   // Wiederholungsliste zuerst
   return `<div class="tafel dunkel" style="justify-items:start"><span class="eyebrow" style="color:var(--perg-2)">Abfrage-Code · nur heute gültig</span>
   <div style="font:700 3.4rem/1 var(--f-ui);letter-spacing:.25em;color:var(--gold-h)" class="num">${abfrageCode(heute)}</div><p class="small" style="color:var(--perg-2)">${fmtD(heute)} · An die Tafel schreiben oder am Beamer zeigen, wenn die Abfrage beginnt.</p></div>
   <div class="tafel"><span class="eyebrow">Dienstag · Wochen-Code</span><h2>Was wird bis ${fmtD(wk)} geübt?</h2>
@@ -2572,6 +2726,7 @@ const AKT = {
       const deck = { week: wk, l: +l, ids: ids.split('.').map(Number).filter(i => V[i]), themen: th === undefined ? THEMEN_STANDARD : th.split('.').filter(x => THEMEN[x]), seit: dkey() };
       (opt || '').split('~').forEach(o => {
         if (o === 'k') deck.ka = true;
+        if (o === 'w') deck.wl = true;
         if (o[0] === 'x' && WDH_LISTEN[o.slice(1)]) { deck.liste = o.slice(1); deck.extra = listeAus(deck.liste); }
         if (o[0] === 'f') { const [von, bis, tage, ex] = o.slice(1).split('_'); deck.ferien = { von: datumLang(von), bis: datumLang(bis), tage: +tage }; deck.extra = extraAus(ex); }
         if (o[0] === 'p') { const d = korrekturAnwenden(o); if (d) korrigiert.push(d); }
@@ -2582,6 +2737,8 @@ const AKT = {
     });
   },
   spielMauer() { if (SITZ && SITZ.timer) clearInterval(SITZ.timer); mauerStarten(); },
+  spielMeteor() { if (SITZ && SITZ.timer) clearInterval(SITZ.timer); meteorStarten(); },
+  meteorLos() { meteorEingabe(); },
   schnellrunde() { rundeStarten('mix'); },
   formen() { rundeStarten('formen'); },
   fehlerTraining() { rundeStarten('fehler'); },
@@ -2688,6 +2845,7 @@ const AKT = {
     const alle = [...w.ids, ...frueher]; if (!alle.length) { toast('Bitte mindestens ein Wort auswählen.'); return; }
     const wk = abfrageTag(w); const opt = [];
     if (p && p.ka) opt.push('k');
+    if (p && p.wl) opt.push('w');
     const li = p && p.liste && listeAus(p.liste)[0]; if (li) opt.push('x' + p.liste);
     const fe = w.ferien && ferienMoeglich(p) ? p.ferien : null;
     if (fe) opt.push('f' + [datumKurz(heute < p.ab ? heute : p.ab), datumKurz(fe.bis), fe.tage, fe.extra].join('_'));
