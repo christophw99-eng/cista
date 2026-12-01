@@ -330,6 +330,29 @@ table.noten{width:auto;min-width:240px}
 .met-basis{background:#E9D9AE}
 .met-feld .ruf{top:30%}
 .met-ende{position:absolute;inset:0;display:grid;place-items:center;background:rgba(18,15,36,.6);z-index:5;padding:14px;overflow:auto}
+.vl-balken{position:sticky;top:50px;z-index:2;background:var(--err);color:#fff;font-weight:700;padding:10px 16px;text-align:center}
+.unter.vl{color:var(--err);font-weight:600}
+/* Daumen hoch? (1.12.2026) */
+.kachel.haupt.daumen-kachel{background:linear-gradient(180deg,#8B1A1A 0%,#5E1010 100%);border-color:#5E1010}
+.kachel.haupt .mini-daumen{position:absolute;right:16px;bottom:12px;display:flex;gap:8px;font-size:30px;opacity:.9}
+.d-buehne{position:relative;min-height:240px;padding:12px 0 16px;display:grid;place-items:center;overflow:hidden;touch-action:pan-y}
+.d-karte{position:relative;width:min(100%,420px);min-height:200px;background:var(--weiss);border:2px solid var(--perg-2);border-radius:18px;box-shadow:0 6px 18px rgba(61,52,53,.18);
+  display:grid;place-items:center;align-content:center;gap:8px;padding:26px 20px;text-align:center;user-select:none;-webkit-user-select:none;cursor:grab;touch-action:none;transition:transform .25s,opacity .25s,border-color .2s}
+.d-karte.zieht{transition:none;cursor:grabbing}
+.d-lat{font-size:1.9rem;color:var(--rot-d)}
+.d-strich{width:60px;height:3px;background:var(--gold);border-radius:2px}
+.d-de{font-size:1.25rem;font-weight:600}
+.d-stempel{position:absolute;top:14px;padding:3px 10px;border:3px solid;border-radius:8px;font-weight:800;text-transform:uppercase;font-size:.85rem;opacity:0;transition:opacity .15s}
+.d-stempel.ja{left:14px;color:var(--ok);transform:rotate(-10deg)}.d-stempel.nein{right:14px;color:var(--err);transform:rotate(10deg)}
+.d-karte.neigt-ja .d-stempel.ja,.d-karte.weg-ja .d-stempel.ja{opacity:1}.d-karte.neigt-nein .d-stempel.nein,.d-karte.weg-nein .d-stempel.nein{opacity:1}
+.d-karte.weg-ja{transform:translateX(130%) rotate(18deg)!important;opacity:0}
+.d-karte.weg-nein{transform:translateX(-130%) rotate(-18deg)!important;opacity:0}
+.d-karte.war-falsch{border-color:var(--err);opacity:1;transform:none!important;animation:d-wackel .45s}
+@keyframes d-wackel{25%{transform:translateX(-10px)}75%{transform:translateX(10px)}}
+.d-knoepfe{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.d-knopf{min-height:58px;border-radius:14px;border:0;font-weight:700;font-size:1.05rem;color:#fff}
+.d-knopf.nein{background:var(--err)}.d-knopf.ja{background:var(--ok)}
+.d-rueck{min-height:1.6em;text-align:center}
 </style></head><body>
 <header class="kopf"><div class="kopf-in"><div class="marke">Cista<small>Lateinkiste</small></div><div class="wer" id="wer"></div></div></header>
 <main id="main"></main>
@@ -550,7 +573,7 @@ const CFG = {
   zielVokFaktor: 2,         // jede Wochenkarte etwa zweimal
   zielVokMax: 60,           // höchstens so viele Vokabel-Antworten als Wochenziel
   vorlageLektion: 16,
-  fassung: '01.12.2026 · 08:30'   // wird im Tab „Kurs“ und bei Fehlermeldungen angezeigt
+  fassung: '01.12.2026 · 12:45'   // wird im Tab „Kurs“ und bei Fehlermeldungen angezeigt
 };
 
 /* ---------- Hilfsfunktionen ---------- */
@@ -1211,7 +1234,7 @@ const zahl = x => String(Math.round(x * 2) / 2).replace('.', ',');
 // zu prüfende Bedeutungen: e.pr = [{ id, txt, st }] (st: undefined = offen, 1 = zählt, 0 = zählt nicht)
 const prPlus = e => (e && e.pr || []).filter(x => x.st === 1).length;
 const prOffen = e => (e && e.pr || []).filter(x => x.st === undefined).length;
-const punkte = e => Math.min(e.max, e.p + prPlus(e) + (e.fb || 0));
+const punkte = e => e.vlEnt === 0 ? 0 : Math.min(e.max, e.p + prPlus(e) + (e.fb || 0));
 const punkteText = e => zahl(e.p + prPlus(e)) + (e.fb ? '+1' : '') + '/' + zahl(e.max);
 // Teilergebnisse (ab 26.10.2026): pv/mv = Vokabeln, pg/mg = Grammatik; ein Bonuspunkt zählt bei den Vokabeln, sonst bei der Grammatik
 const hatTeile = e => e && e.mv !== undefined;
@@ -1219,6 +1242,7 @@ const bonusTeil = e => e.fb ? (e.mv ? 'v' : 'g') : '';
 function teilPunkte(e, teil) {
   if (!hatTeile(e)) return null;
   const max = teil === 'v' ? e.mv : e.mg; if (!max) return null;
+  if (e.vlEnt === 0) return { p: 0, roh: 0, max, bonus: false, offen: 0 };   // Abfrage verlassen, Lehrkraft: mit 0 % werten
   const roh = (teil === 'v' ? e.pv + prPlus(e) : e.pg);
   const p = roh + (bonusTeil(e) === teil ? 1 : 0);
   return { p: Math.min(max, p), roh, max, bonus: bonusTeil(e) === teil, offen: teil === 'v' ? prOffen(e) : 0 };
@@ -1236,9 +1260,10 @@ function notenTabelleHTML() {
 }
 function teileText(e, kurz) {
   if (!hatTeile(e)) return '';
+  const vz = e.vlEnt === 0 ? (kurz ? ' · mit 0 % gewertet (verlassen)' : '<br>Mit 0 % gewertet, weil die Abfrage verlassen wurde') : '';
   return [['v', kurz ? 'Vok' : 'Vokabeln'], ['g', kurz ? 'Gr' : 'Grammatik']].map(([k, n]) => { const t = teilPunkte(e, k); if (!t) return ''; const pz = Math.round(t.p / t.max * 100);
     return kurz ? `${n} ${pz} %${t.offen ? '*' : ''} (${zahl(t.roh)}${t.bonus ? '+1' : ''}/${zahl(t.max)})`
-      : `${n} ${pz} %${t.offen ? ' (vorläufig)' : ''} · ${zahl(t.roh)}${t.bonus ? '+1' : ''} von ${zahl(t.max)} Punkten${t.offen ? ` (+ ${t.offen} ${t.offen > 1 ? 'werden' : 'wird'} geprüft)` : ''}`; }).filter(Boolean).join(kurz ? ' · ' : '<br>');
+      : `${n} ${pz} %${t.offen ? ' (vorläufig)' : ''} · ${zahl(t.roh)}${t.bonus ? '+1' : ''} von ${zahl(t.max)} Punkten${t.offen ? ` (+ ${t.offen} ${t.offen > 1 ? 'werden' : 'wird'} geprüft)` : ''}`; }).filter(Boolean).join(kurz ? ' · ' : '<br>') + vz;
 }
 const abfrageSek = n => Math.max(1, Math.round(n * CFG.abfrageSekProFrage / 60)) * 60;
 // Montagsabfrage: Zeit je Aufgabe (Bedeutung eintippen 40 s, Formen 60 s, sonst 35 s), aufgerundet auf volle Minuten
@@ -1436,6 +1461,7 @@ function ergebnisCode(datum) {
   const t = S.tests[datum]; const w = wochenSumme(S, weekKey(datum));
   const teile = hatTeile(t) ? [t.pv, t.mv, t.pg, t.mg] : [];
   if (teile.length) teile.push(t.pr && t.pr.length ? encodeURIComponent(JSON.stringify(t.pr.map(x => [x.id, x.txt]))) : '', probeAnzahl(datum));
+  if (teile.length && t.vl) teile.push('L' + t.vl.join('_'));
   return codeBauen(['R', S.nr, datum, w.ziel, w.min, w.n, t.p, t.max, (t.miss || []).slice(0, 6).join('.'), t.ft === undefined ? '' : t.ft, t.fb || 0, ...teile]);
 }
 
@@ -1569,6 +1595,7 @@ RENDER.ueben = () => {
   <div class="kacheln">
     <button class="kachel haupt castra-kachel" data-akt="spielCastra"><b>Castra</b><span>Jede richtige Antwort bringt ein Bauteil fürs Römerlager. Volle Reihen werden geräumt – Sonderaufgaben laden das Katapult.</span><span class="mini-castra" aria-hidden="true">${'<i></i>'.repeat(16)}</span></button>
     <button class="kachel haupt" data-akt="spielMauer"><b>Mauerbau</b><span>Jede richtige Antwort setzt einen Stein in die Stadtmauer. Mit Zeitdruck und Bestenliste.</span><span class="mini-mauer" aria-hidden="true">${'<i></i>'.repeat(15)}</span></button>
+    <button class="kachel haupt daumen-kachel" data-akt="spielDaumen"><b>Daumen hoch?</b><span>Wie in der Arena: Stimmt die Bedeutung? Wische nach rechts oder links – so viele Wörter wie möglich in 60 Sekunden.</span><span class="mini-daumen" aria-hidden="true">👍👎</span></button>
     <button class="kachel haupt meteor-kachel" data-akt="spielMeteor"><b>Meteor auf das Kapitol</b><span>Lateinische Wörter stürzen auf Rom. Tippe die Bedeutung ein, bevor sie einschlagen – genau wie in der Abfrage.</span><span class="mini-meteor" aria-hidden="true"><i></i><i></i><i></i></span></button>
     <button class="kachel" data-akt="schnellrunde"><b>Schnellrunde</b><span>10 gemischte Fragen aus deinen Vokabeln und der Grammatik der Woche.</span></button>
     <button class="kachel" data-akt="kartei"><b>Karteikasten</b><span>Karte umdrehen und selbst einschätzen. Was sitzt, wandert ins nächste Fach.</span></button>
@@ -1818,6 +1845,85 @@ function mauerEnde(fertig) {
   <h2 class="num">${s.punkte} Punkte</h2><p>${fertig ? 'Rom ist sicher. Stark!' : 'Drei Fehler – die Baustelle ruht.'}${neu ? ' Neuer Bestwert!' : ''}</p>
   <div class="reihe" style="justify-content:center"><button class="knopf" data-akt="spielMauer">Neues Spiel</button><button class="knopf leer" data-akt="ovZu">Fertig</button></div></div>`;
 }
+
+/* ---------- Daumen hoch? (1.12.2026) ----------
+   Schnelles Wiedererkennen wie in der Arena: Ein lateinisches Wort mit einer Bedeutung erscheint. Stimmt sie, Daumen hoch
+   (nach rechts wischen / ✓), sonst Daumen runter (nach links / ✗). 60 Sekunden, Serien geben Bonus.
+   Fehler gehen ins Übungsprotokoll (Karte zurück in Fach 1); richtige Antworten zählen nur als Übungszeit, ohne Fach-Aufstieg –
+   Wiedererkennen ist leichter als Eintippen. */
+const DAUMEN = { sek: 60, schwelle: 80 };
+function daumenKarte() {
+  const s = SITZ; let id = null;
+  for (let k = 0; k < 8 && !id; k++) { const x = vokZiehen(s.zuletzt); if (V[+x.slice(1)]) id = x; }
+  if (!id) return null;
+  s.zuletzt = [id, ...s.zuletzt].slice(0, 5);
+  const v = V[+id.slice(1)], echt = Math.random() < .5;
+  let de = v.de;
+  if (!echt) {
+    const maxL = Math.max(CFG.vorlageLektion, v.l), eig = deTeile(v.de);
+    let pool = V.filter(w => w.t === v.t && w.l <= maxL && !w.f.includes('e') && w.p !== v.p && !deTeile(w.de).some(a => eig.includes(a)));
+    if (pool.length < 3) pool = V.filter(w => w.p !== v.p && !w.f.includes('e') && !deTeile(w.de).some(a => eig.includes(a)));
+    de = pick(pool).de;
+  }
+  return { id, vi: +id.slice(1), de, echt };
+}
+function daumenStarten() {
+  SITZ = { art: 'daumen', zuletzt: [], punkte: 0, serie: 0, richtig: 0, falsch: [], n: 0, ende: Date.now() + DAUMEN.sek * 1000, hs: S.daumenHs || 0, sperre: false };
+  ovOeffnen('Daumen hoch?');
+  $('#ov-inhalt').innerHTML = `<div class="spielwerte"><span>Punkte <span class="num" id="d-punkte">0</span></span><span>Serie <span class="num" id="d-serie">0</span></span><span class="muted">Bestwert <span class="num">${SITZ.hs}</span></span></div>
+  <div class="zeitbalken"><i id="d-zeit"></i></div>
+  <p class="small muted" style="margin:0;text-align:center">Stimmt die Bedeutung? Wische nach <b>rechts</b> (Daumen hoch) oder nach <b>links</b> (Daumen runter) – oder tippe auf die Knöpfe.</p>
+  <div class="d-buehne" id="d-buehne"></div>
+  <div class="d-knoepfe"><button class="d-knopf nein" data-akt="daumen" data-ok="0" aria-label="Stimmt nicht">👎 stimmt nicht</button><button class="d-knopf ja" data-akt="daumen" data-ok="1" aria-label="Stimmt">stimmt 👍</button></div>
+  <div id="d-rueck" class="d-rueck small"></div>`;
+  daumenNeu();
+  SITZ.timer = setInterval(() => {
+    const s = SITZ; if (!s || s.art !== 'daumen' || s.vorbei) return;
+    const rest = s.ende - Date.now(); const bar = $('#d-zeit'); if (bar) bar.style.width = Math.max(0, rest / (DAUMEN.sek * 1000) * 100) + '%';
+    const info = $('#ov-info'); if (info) info.textContent = Math.max(0, Math.ceil(rest / 1000)) + ' s';
+    if (rest <= 0) daumenEnde();
+  }, 100);
+}
+function daumenNeu() {
+  const s = SITZ; const k = daumenKarte(); if (!k) { daumenEnde(); return; }
+  s.k = k; s.sperre = false; const v = V[k.vi];
+  const b = $('#d-buehne'); if (!b) return;
+  b.innerHTML = `<div class="d-karte" id="d-karte"><span class="d-stempel ja">stimmt</span><span class="d-stempel nein">stimmt nicht</span>
+    <span class="lat d-lat">${esc(v.lat)}</span><span class="small muted">${esc(v.gram)}</span><span class="d-strich"></span><span class="d-de">${esc(k.de)}</span></div>`;
+  daumenWischen($('#d-karte'));
+}
+function daumenWischen(el) {
+  let x0 = null, dx = 0;
+  el.onpointerdown = e => { if (SITZ.sperre) return; x0 = e.clientX; dx = 0; el.setPointerCapture(e.pointerId); el.classList.add('zieht'); };
+  el.onpointermove = e => { if (x0 === null) return; dx = e.clientX - x0; el.style.transform = `translateX(${dx}px) rotate(${dx / 18}deg)`; el.classList.toggle('neigt-ja', dx > 30); el.classList.toggle('neigt-nein', dx < -30); };
+  const los = () => { if (x0 === null) return; x0 = null; el.classList.remove('zieht');
+    if (Math.abs(dx) >= DAUMEN.schwelle) daumenAntwort(dx > 0); else { el.style.transform = ''; el.classList.remove('neigt-ja', 'neigt-nein'); } };
+  el.onpointerup = los; el.onpointercancel = los;
+}
+function daumenAntwort(jaGesagt) {
+  const s = SITZ; if (!s || s.art !== 'daumen' || s.vorbei || s.sperre || !s.k) return; s.sperre = true;
+  const ok = jaGesagt === s.k.echt, v = V[s.k.vi];
+  const fach = S.box[s.k.id]; protokoll(s.k.id, ok); if (ok) { if (fach === undefined) delete S.box[s.k.id]; else S.box[s.k.id] = fach; speichereS(); }
+  s.n++;
+  if (ok) { s.richtig++; s.serie++; const plus = 1 + Math.floor(s.serie / 5); s.punkte += plus;
+    $('#d-rueck').innerHTML = `<span style="color:var(--ok)"><b>Richtig${plus > 1 ? ' +' + plus : ''}</b></span>`; }
+  else { s.serie = 0; if (!s.falsch.includes(s.k.vi)) s.falsch.push(s.k.vi);
+    $('#d-rueck').innerHTML = `<span style="color:var(--err)"><b>Falsch.</b> <span class="lat">${esc(v.lat)}</span> heißt: <b>${esc(v.de)}</b></span>`; }
+  $('#d-punkte').textContent = s.punkte; $('#d-serie').textContent = s.serie;
+  const el = $('#d-karte');
+  if (el) { el.classList.add(jaGesagt ? 'weg-ja' : 'weg-nein', ok ? 'war-ok' : 'war-falsch'); el.style.transform = ''; }
+  setTimeout(() => { if (SITZ === s && !s.vorbei) daumenNeu(); }, ok ? 260 : 900);
+}
+function daumenEnde() {
+  const s = SITZ; if (!s || s.vorbei) return; s.vorbei = true; clearInterval(s.timer);
+  const neu = s.punkte > (S.daumenHs || 0); if (neu) { S.daumenHs = s.punkte; speichereS(); }
+  $('#ov-info').textContent = '';
+  $('#ov-inhalt').innerHTML = `<div class="tafel" style="text-align:center;justify-items:center"><span class="eyebrow">Zeit ist um</span><h2 class="num">${s.punkte} Punkte</h2>
+  <p>${s.richtig} von ${s.n} richtig entschieden${neu ? ' · <b>Neuer Bestwert!</b>' : ''}</p>
+  ${s.falsch.length ? `<div style="text-align:left;justify-self:stretch"><p class="small"><b>Diese Wörter solltest du dir noch einmal ansehen:</b></p>${s.falsch.map(i => `<p class="small" style="margin:2px 0"><span class="lat">${esc(V[i].lat)}</span>: ${esc(V[i].de)}</p>`).join('')}</div>` : '<p>Kein einziger Fehler. Optime!</p>'}
+  <div class="reihe" style="justify-content:center"><button class="knopf" data-akt="spielDaumen">Noch eine Runde</button><button class="knopf leer" data-akt="ovZu">Fertig</button></div></div>`;
+}
+document.addEventListener('keydown', e => { if (!SITZ || SITZ.art !== 'daumen') return; if (e.key === 'ArrowRight') { e.preventDefault(); daumenAntwort(true); } if (e.key === 'ArrowLeft') { e.preventDefault(); daumenAntwort(false); } });
 
 /* ---------- Meteor auf das Kapitol (30.11.2026) ----------
    Lateinische Wörter stürzen als Meteore auf das Kapitol. Wer die deutsche Bedeutung eintippt, bevor ein Meteor einschlägt,
@@ -2146,7 +2252,50 @@ function abfrageStart() {
   if (S.tests[abfrageMontag()]) return;
   const fragen = abfrageZusammenstellen(abfrageDeck());
   SITZ = { abfrage: true, fragen, nr: 0, antw: [], ende: Date.now() + fragenSek(fragen) * 1000, fertig: false };
-  ovOeffnen('Montagsabfrage'); abfrageFrage(); abfrageUhr();
+  // schon einmal begonnen und nicht abgegeben (z. B. Seite neu geladen) → zählt als Verlassen
+  const l = S.abfLauf && S.abfLauf.d === abfrageMontag() ? S.abfLauf : null;
+  SITZ.vl = l ? { n: l.n + 1, ms: l.ms + (l.weg ? Math.max(0, Date.now() - l.weg) : 0), neu: 1 } : { n: 0, ms: 0 }; vlSichern(SITZ);
+  ovOeffnen('Montagsabfrage'); vlBalken(); abfrageFrage(); abfrageUhr();
+}
+
+// Verlassen der Montagsabfrage (Christoph, 1.12.2026): Jedes Verlassen zählt, auch ein kurzes. Der Schüler sieht einen roten Balken
+// und arbeitet weiter; Anzahl und Dauer reisen im Ergebnis-Code mit. Die Lehrkraft entscheidet: Test werten oder mit 0 % werten.
+const vlDauer = ms => { const s = Math.round(ms / 1000); return s < 60 ? s + ' Sekunden' : Math.floor(s / 60) + ' Min. ' + pad(s % 60) + ' Sek.'; };
+const vlAktiv = () => SITZ && SITZ.abfrage && !SITZ.kurz && !SITZ.probe && !SITZ.fertig && SITZ.vl;
+function vlSichern(s) { S.abfLauf = { d: abfrageMontag(), n: s.vl.n, ms: s.vl.ms, weg: s.vlAb || 0 }; speichereS(); }
+function vlWeg() { if (!vlAktiv() || SITZ.vlAb) return; SITZ.vlAb = Date.now(); vlSichern(SITZ); }
+function vlZurueck() { const s = SITZ; if (!vlAktiv() || !s.vlAb) return; s.vl.n++; s.vl.ms += Date.now() - s.vlAb; s.vlAb = 0; vlSichern(s); vlBalken(); }
+function vlBalken() {
+  const s = SITZ; let b = document.getElementById('vl-balken');
+  if (!s || !s.vl || !s.vl.n) { if (b) b.remove(); return; }
+  if (!b) { b = document.createElement('div'); b.id = 'vl-balken'; b.className = 'vl-balken'; const k = document.querySelector('#ov .ov-kopf'); if (k) k.after(b); else return; }
+  b.textContent = `Du hast die Abfrage ${s.vl.n}-mal verlassen (insgesamt ${vlDauer(s.vl.ms)})${s.vl.neu ? ' und neu gestartet' : ''}. Das sieht deine Lehrkraft.`;
+}
+document.addEventListener('visibilitychange', () => { if (document.hidden) vlWeg(); else vlZurueck(); });
+window.addEventListener('blur', vlWeg); window.addEventListener('focus', vlZurueck); window.addEventListener('pagehide', vlWeg);
+const vlText = e => `${e.vl[0]}-mal verlassen, insgesamt ${vlDauer(e.vl[1] * 1000)}${e.vl[2] ? ', neu gestartet' : ''}`;
+// Entscheidungen „mit 0 % werten“ / „werten“ reisen mit dem Wochen-Code: 'z' + Datum + '_' + Einträge „Nr x 0/1“
+function vlOptionen(bisDatum) {
+  return Object.keys(T.results).filter(d => d < bisDatum).sort().slice(-3).map(d => {
+    const teile = Object.entries(T.results[d]).filter(([, e]) => e && e.vl && e.vlEnt !== undefined).map(([nr, e]) => nr + 'x' + e.vlEnt);
+    return teile.length ? 'z' + datumKurz(d) + '_' + teile.join('-') : null;
+  }).filter(Boolean);
+}
+function vlAnwenden(o) {
+  const [d8, rest] = o.slice(1).split('_'); const d = datumLang(d8); const t = S.tests[d];
+  if (!t || !t.vl || !rest) return null;
+  const eintrag = rest.split('-').find(x => x.split('x')[0] === String(S.nr)); if (!eintrag) return null;
+  t.vlEnt = +eintrag.split('x')[1]; return d;
+}
+function vlHTML() {
+  const zeilen = []; Object.keys(T.results).sort().reverse().forEach(d => kursListe().forEach(r => { const e = T.results[d][r.nr]; if (e && e.vl) zeilen.push({ d, r, e }); }));
+  if (!zeilen.length) return '';
+  const offen = zeilen.filter(z => z.e.vlEnt === undefined).length;
+  return `<div class="tafel"><span class="eyebrow">Abfrage verlassen</span><h2>${offen ? offen + ' Entscheidung' + (offen > 1 ? 'en' : '') + ' offen' : 'Alles entschieden'}</h2>
+  <p class="small">Diese Schüler haben während der Abfrage Cista verlassen (anderes Fenster, andere App, Home-Bildschirm). Entscheide, ob der Test gewertet wird oder mit 0 % zählt. Du kannst die Entscheidung später ändern; sie erreicht die Schüler mit dem nächsten Wochen-Code.</p>
+  <div class="pruef-liste">${zeilen.map(({ d, r, e }) => { const knopf = (st, t) => `<button class="knopf klein ${e.vlEnt === st ? 'gewaehlt' : 'leer'}" data-akt="vlSetzen" data-d="${d}" data-nr="${r.nr}" data-st="${st}">${t}</button>`;
+    return `<div class="pruef-karte ${e.vlEnt === 1 ? 'zaehlt' : e.vlEnt === 0 ? 'zaehltnicht' : 'offen'}"><div class="pruef-text"><div class="small muted">${esc(r.name)} · Abfrage ${fmtKurz(d)}</div><div><b style="color:var(--err)">${esc(vlText(e))}</b></div><div class="small muted">Ergebnis ohne Abzug: ${teileText(Object.assign({}, e, { vlEnt: undefined }), true)}</div></div>
+    <div class="pruef-knoepfe">${knopf(1, 'Test werten')}${knopf(0, 'Mit 0 % werten')}</div></div>`; }).join('')}</div></div>`;
 }
 function abfrageUhr() {
   SITZ.timer = setInterval(() => {
@@ -2322,12 +2471,15 @@ function abfrageAbgeben() {
   const heute = dkey(), mo = abfrageMontag(), d = abfrageDeck(mo);
   const max = tm.v + tm.g;
   const t = S.tests[mo] = { p, max, miss, am: heute, pv: tp.v, mv: tm.v, pg: tp.g, mg: tm.g };
+  if (s.vlAb) { s.vl.n++; s.vl.ms += Date.now() - s.vlAb; s.vlAb = 0; }
+  if (s.vl && s.vl.n) t.vl = [s.vl.n, Math.round(s.vl.ms / 1000), s.vl.neu ? 1 : 0];
+  delete S.abfLauf; const vb = document.getElementById('vl-balken'); if (vb) vb.remove();
   if (pr.length) t.pr = pr;
   if (d && d.ferien && mo > d.ferien.bis) { t.ft = ferienTage(d.ferien); t.fb = t.ft >= d.ferien.tage ? 1 : 0; }
   speichereS();
   $('#ov-info').textContent = '';
   const liste = s.fragen.map((f, i) => fehlerZeile(s, f, i, 'Deine Lehrkraft prüft diese Antwort.')).join('');
-  $('#ov-inhalt').innerHTML = `<div class="tafel" style="text-align:center;justify-items:center"><span class="eyebrow">Abgegeben · ${fmtD(heute)}</span><h2 class="num">${teileText(t)}</h2><p class="small">Gesamt ${zahl(p)} von ${zahl(max)}${pr.length ? ` · ${pr.length} Antwort${pr.length > 1 ? 'en prüft' : ' prüft'} deine Lehrkraft noch` : ''}</p>${bonusText(t)}
+  $('#ov-inhalt').innerHTML = `<div class="tafel" style="text-align:center;justify-items:center"><span class="eyebrow">Abgegeben · ${fmtD(heute)}</span><h2 class="num">${teileText(t)}</h2><p class="small">Gesamt ${zahl(p)} von ${zahl(max)}${pr.length ? ` · ${pr.length} Antwort${pr.length > 1 ? 'en prüft' : ' prüft'} deine Lehrkraft noch` : ''}</p>${t.vl ? `<p class="small" style="color:var(--err);font-weight:700">Du hast die Abfrage ${esc(vlText(t))}. Deine Lehrkraft entscheidet, ob der Test gewertet wird.</p>` : ''}${bonusText(t)}
   <button class="knopf" data-akt="zuCode">Mein Code zeigen</button></div>
   ${liste ? `<div class="tafel"><h3>Das übst du diese Woche noch einmal</h3>${liste}</div>` : '<div class="hinweis">Alles richtig. Optime!</div>'}`;
 }
@@ -2440,12 +2592,14 @@ RENDER.liste = () => {
   const ds = Object.keys(T.results).sort().reverse().slice(0, 8);
   if (!kursListe().length) return '<div class="hinweis">Lege zuerst unter „Kurs“ die Kursliste an.</div>';
   const prOben = Object.values(T.results).some(r => Object.values(r || {}).some(e => prOffen(e)));
-  return `${prOben ? sicher(pruefHTML, 'Prüfbereich') : ''}<div class="tafel"><span class="eyebrow">Gesamtliste</span><h2>Testnote und Lernzeit</h2>
-  <p class="small">Je Montag: Vokabeln (Vok) und Grammatik (Gr) getrennt, darunter Übungstage und Minuten (F = Übungstage im Ferienprogramm, P = geschriebene Probetests, +1 = Bonuspunkt). Die Schnitte rechnen je Teil in Prozent: die letzten vier Abfragen mit diesem Teil, die schwächste fällt weg. Bewertet wird nur die Testnote. * = noch nicht alle eingetippten Antworten geprüft. Notenschlüssel: 1 ab 90 % · 2 ab 80 % · 3 ab 70 % · 4 ab 60 % · 5 ab 30 % · 6 darunter.</p></div>
+  const vlOben = Object.values(T.results).some(r => Object.values(r || {}).some(e => e && e.vl && e.vlEnt === undefined));
+  return `${vlOben ? sicher(vlHTML, 'Abfrage verlassen') : ''}${prOben ? sicher(pruefHTML, 'Prüfbereich') : ''}<div class="tafel"><span class="eyebrow">Gesamtliste</span><h2>Testnote und Lernzeit</h2>
+  <p class="small">Je Montag: Vokabeln (Vok) und Grammatik (Gr) getrennt, darunter Übungstage und Minuten (F = Übungstage im Ferienprogramm, P = geschriebene Probetests, +1 = Bonuspunkt). Die Schnitte rechnen je Teil in Prozent: die letzten vier Abfragen mit diesem Teil, die schwächste fällt weg. Bewertet wird nur die Testnote. * = noch nicht alle eingetippten Antworten geprüft oder noch nicht entschieden, ob eine verlassene Abfrage gewertet wird. Notenschlüssel: 1 ab 90 % · 2 ab 80 % · 3 ab 70 % · 4 ab 60 % · 5 ab 30 % · 6 darunter.</p></div>
   <div class="tabwrap"><table><thead><tr><th>Name</th>${ds.map(d => `<th class="zahl">${fmtKurz(d)}</th>`).join('')}<th class="zahl">Schnitt Vok</th><th class="zahl">Schnitt Gr</th></tr></thead><tbody>
   ${kursListe().map(r => { try { const sv = teilSchnitt(r.nr, 'v'), sg = teilSchnitt(r.nr, 'g'); const sz = s => `<td class="zahl"><b>${s ? s.pz + ' %' : '–'}</b>${s && s.n < 4 ? '<span class="unter">vorläufig</span>' : ''}</td>`; return `<tr><td>${esc(r.name)}</td>${ds.map(d => { const e = T.results[d][r.nr]; return e ? `<td class="zahl">${hatTeile(e) ? listenZelle(e) : punkteText(e) + ' · ' + gesamtProzent(e) + ' %'}<span class="unter">${e.ft === undefined ? e.tage + ' T' : e.ft + ' F'} · ${e.min} Min${e.pt ? ' · ' + e.pt + ' P' : ''}</span></td>` : '<td class="zahl muted">–</td>'; }).join('')}${sz(sv)}${sz(sg)}</tr>`; } catch (x) { return `<tr><td>${esc(r.name)}</td><td colspan="${ds.length + 2}" class="small" style="color:var(--err);white-space:normal">Zeile nicht lesbar (${esc(x.message)}) · Fassung ${esc(CFG.fassung)}</td></tr>`; } }).join('')}
   </tbody></table></div>
   ${prOben ? '' : sicher(pruefHTML, 'Prüfbereich')}
+  ${vlOben ? '' : sicher(vlHTML, 'Abfrage verlassen')}
   ${Object.keys(T.kurz || {}).sort().reverse().map(d => sicher(() => kurzTabelleHTML(d), 'Kurztest ' + d)).join('')}
   <div class="reihe"><button class="knopf" data-akt="exportCSV">Als Excel-Datei exportieren</button><button class="knopf leer klein" data-akt="sicherungT">Sicherung speichern</button><label class="knopf leer klein" for="t-laden" style="font-weight:600">Sicherung laden</label><input id="t-laden" type="file" accept="application/json,.json" hidden></div>`;
 };
@@ -2453,7 +2607,7 @@ RENDER.liste = () => {
 function listenZelle(e) {
   const teile = [['v', 'Vok'], ['g', 'Gr']].map(([k, n]) => { const t = teilPunkte(e, k); return t ? { k, n, t } : null; }).filter(Boolean);
   if (!teile.length) return punkteText(e);
-  return `<b>${teile.map(x => `${x.n} ${Math.round(x.t.p / x.t.max * 100)} %${x.k === 'v' && prOffen(e) ? '*' : ''}`).join(' · ')}</b><span class="unter">${teile.map(x => `${zahl(x.t.roh)}${x.t.bonus ? '+1' : ''}/${zahl(x.t.max)}`).join(' · ')}</span>`;
+  return `<b>${teile.map(x => `${x.n} ${Math.round(x.t.p / x.t.max * 100)} %${(x.k === 'v' && prOffen(e)) || (e.vl && e.vlEnt === undefined) ? '*' : ''}`).join(' · ')}</b><span class="unter">${teile.map(x => `${zahl(x.t.roh)}${x.t.bonus ? '+1' : ''}/${zahl(x.t.max)}`).join(' · ')}</span>${e.vl ? `<span class="unter vl">${esc(vlText(e))} · ${e.vlEnt === 0 ? 'mit 0 % gewertet' : e.vlEnt === 1 ? 'gewertet' : 'noch nicht entschieden'}</span>` : ''}`;
 }
 // Eingetippte Bedeutungen, die Cista nicht sicher erkannt hat: Die Lehrkraft entscheidet.
 // Antippen sammelt nur (PRUEF_ENTWURF); gespeichert wird erst mit „Entscheidungen übernehmen“.
@@ -2600,13 +2754,15 @@ function ergebnisVerarbeiten(txt) {
   if (ft !== undefined && ft !== '') { e.ft = +ft; e.fb = +fb ? 1 : 0; }
   if (mv !== undefined && mv !== '') { e.pv = +pv; e.mv = +mv; e.pg = +pg; e.mg = +mg; }
   if (probe) e.pt = +probe;
+  const L = t.slice(17).find(x => /^L\d+_\d+/.test(x));
+  if (L) { const [vn, vs, vneu] = L.slice(1).split('_').map(Number); e.vl = [vn, vs, vneu || 0]; if (alt && alt.vlEnt !== undefined) e.vlEnt = alt.vlEnt; }
   if (prRoh) {
     let liste = []; try { liste = JSON.parse(decodeURIComponent(prRoh)); } catch (x) { liste = []; }
     // schon getroffene Entscheidungen bleiben beim erneuten Scannen erhalten
     e.pr = liste.map(([id, txt]) => { const vorher = alt && alt.pr && alt.pr.find(y => y.id === id && y.txt === txt); return vorher && vorher.st !== undefined ? { id, txt, st: vorher.st } : { id, txt }; });
   }
   speichereT();
-  return { ok: true, html: `${esc(r.name)}<br><span class="num" style="font-size:1rem">${hatTeile(e) ? teileText(e, true) : punkteText(e) + ' Punkte'} · ${e.ft === undefined ? tage + ' Übungstage' : e.ft + ' Ferientage'} · ${min} Min${e.pt ? ' · ' + e.pt + ' Probetest' + (e.pt > 1 ? 's' : '') : ''}${datum !== letzterMontag() ? ' · Abfrage vom ' + fmtD(datum) : ''}${prOffen(e) ? `<br><b>${prOffen(e)} Antwort${prOffen(e) > 1 ? 'en' : ''} zu prüfen</b> (unter „Liste“)` : ''}</span>` };
+  return { ok: true, html: `${esc(r.name)}<br><span class="num" style="font-size:1rem">${hatTeile(e) ? teileText(e, true) : punkteText(e) + ' Punkte'} · ${e.ft === undefined ? tage + ' Übungstage' : e.ft + ' Ferientage'} · ${min} Min${e.pt ? ' · ' + e.pt + ' Probetest' + (e.pt > 1 ? 's' : '') : ''}${datum !== letzterMontag() ? ' · Abfrage vom ' + fmtD(datum) : ''}${prOffen(e) ? `<br><b>${prOffen(e)} Antwort${prOffen(e) > 1 ? 'en' : ''} zu prüfen</b> (unter „Liste“)` : ''}${e.vl ? `<br><b style="color:var(--err)">Abfrage ${esc(vlText(e))}</b> – entscheiden unter „Liste“` : ''}</span>` };
 }
 
 // Kürzel aus vollem Namen: erste drei Buchstaben von Vor- und Nachname (Lena Müller -> LenMül)
@@ -2694,9 +2850,9 @@ function sicherungLaden(file, wer) {
 function csvExport() {
   const ds = Object.keys(T.results).sort();
   const ks = Object.keys(T.kurz || {}).sort();
-  const kopf = ['Nr', 'Name', ...ds.flatMap(d => [d + ' Vokabeln', d + ' Vokabeln Max', d + ' Vokabeln %', d + ' Grammatik', d + ' Grammatik Max', d + ' Grammatik %', d + ' Gesamt (mit Bonus)', d + ' Gesamt Max', d + ' Übungstage', d + ' Minuten', d + ' Probetests']), 'Schnitt Vokabeln % (letzte 4, ohne schwächste)', 'Schnitt Grammatik % (letzte 4, ohne schwächste)', 'Schnitt gesamt %', ...ks.flatMap(d => ['Kurztest ' + d + ' richtig', 'Kurztest ' + d + ' Max', 'Kurztest ' + d + ' Übungsminuten'])];
+  const kopf = ['Nr', 'Name', ...ds.flatMap(d => [d + ' Vokabeln', d + ' Vokabeln Max', d + ' Vokabeln %', d + ' Grammatik', d + ' Grammatik Max', d + ' Grammatik %', d + ' Gesamt (mit Bonus)', d + ' Gesamt Max', d + ' Übungstage', d + ' Minuten', d + ' Probetests', d + ' Abfrage verlassen']), 'Schnitt Vokabeln % (letzte 4, ohne schwächste)', 'Schnitt Grammatik % (letzte 4, ohne schwächste)', 'Schnitt gesamt %', ...ks.flatMap(d => ['Kurztest ' + d + ' richtig', 'Kurztest ' + d + ' Max', 'Kurztest ' + d + ' Übungsminuten'])];
   const tz = (e, k) => { const x = teilPunkte(e, k); return x ? [zahl(x.p), zahl(x.max), Math.round(x.p / x.max * 100)] : ['', '', '']; };
-  const zeilen = kursListe().map(r => { const s = schnitt(r.nr), sv = teilSchnitt(r.nr, 'v'), sg = teilSchnitt(r.nr, 'g'); return [r.nr, r.name, ...ds.flatMap(d => { const e = T.results[d][r.nr]; return e ? [...tz(e, 'v'), ...tz(e, 'g'), zahl(punkte(e)), zahl(e.max), e.ft === undefined ? e.tage : e.ft + ' (Ferien)', e.min, e.pt || 0] : ['', '', '', '', '', '', '', '', '', '', '']; }), sv ? sv.pz : '', sg ? sg.pz : '', s ? s.pz : '', ...ks.flatMap(d => { const e = T.kurz[d].erg[r.nr]; return e ? [e.p, e.max, e.tage.reduce((x, y) => x + y, 0)] : ['', '', '']; })]; });
+  const zeilen = kursListe().map(r => { const s = schnitt(r.nr), sv = teilSchnitt(r.nr, 'v'), sg = teilSchnitt(r.nr, 'g'); return [r.nr, r.name, ...ds.flatMap(d => { const e = T.results[d][r.nr]; return e ? [...tz(e, 'v'), ...tz(e, 'g'), zahl(punkte(e)), zahl(e.max), e.ft === undefined ? e.tage : e.ft + ' (Ferien)', e.min, e.pt || 0, e.vl ? vlText(e) + (e.vlEnt === 0 ? ' – mit 0 % gewertet' : e.vlEnt === 1 ? ' – gewertet' : ' – noch offen') : ''] : ['', '', '', '', '', '', '', '', '', '', '', '']; }), sv ? sv.pz : '', sg ? sg.pz : '', s ? s.pz : '', ...ks.flatMap(d => { const e = T.kurz[d].erg[r.nr]; return e ? [e.p, e.max, e.tage.reduce((x, y) => x + y, 0)] : ['', '', '']; })]; });
   const csv = '﻿' + [kopf, ...zeilen].map(z => z.map(x => /[;"\n]/.test(String(x)) ? '"' + String(x).replace(/"/g, '""') + '"' : x).join(';')).join('\r\n');
   herunterladen('Cista_' + CFG.kurs + '_' + dkey() + '.csv', csv, 'text/csv;charset=utf-8');
 }
@@ -2732,6 +2888,7 @@ const AKT = {
         if (o[0] === 'x' && WDH_LISTEN[o.slice(1)]) { deck.liste = o.slice(1); deck.extra = listeAus(deck.liste); }
         if (o[0] === 'f') { const [von, bis, tage, ex] = o.slice(1).split('_'); deck.ferien = { von: datumLang(von), bis: datumLang(bis), tage: +tage }; deck.extra = extraAus(ex); }
         if (o[0] === 'p') { const d = korrekturAnwenden(o); if (d) korrigiert.push(d); }
+        if (o[0] === 'z') { const d = vlAnwenden(o); if (d && !korrigiert.includes(d)) korrigiert.push(d); }
       });
       if (S.deck && S.deck.week !== deck.week) S.deckVorher = S.deck;
       S.deck = deck; speichereS();
@@ -2740,6 +2897,8 @@ const AKT = {
   },
   spielMauer() { if (SITZ && SITZ.timer) clearInterval(SITZ.timer); mauerStarten(); },
   spielMeteor() { if (SITZ && SITZ.timer) clearInterval(SITZ.timer); meteorStarten(); },
+  spielDaumen() { if (SITZ && SITZ.timer) clearInterval(SITZ.timer); daumenStarten(); },
+  daumen(b) { daumenAntwort(b.dataset.ok === '1'); },
   meteorLos() { meteorEingabe(); },
   schnellrunde() { rundeStarten('mix'); },
   formen() { rundeStarten('formen'); },
@@ -2820,6 +2979,7 @@ const AKT = {
     PRUEF_ENTWURF = {}; speichereT(); zeige('liste'); toast(n ? n + ' Entscheidung' + (n > 1 ? 'en' : '') + ' übernommen' : 'Nichts geändert');
   },
   pruefVerwerfen() { PRUEF_ENTWURF = {}; zeige('liste'); },
+  vlSetzen(b) { const e = T.results[b.dataset.d] && T.results[b.dataset.d][b.dataset.nr]; if (!e) return; const st = +b.dataset.st; if (e.vlEnt === st) delete e.vlEnt; else e.vlEnt = st; speichereT(); zeige('liste'); },
   zuCode() { SITZ = null; const ov = $('#ov'); ov.hidden = true; ov.innerHTML = ''; document.body.style.overflow = ''; zeige('code'); },
   codeKopieren(b) { kopieren(b.dataset.code); },
   sicherungS() { herunterladen('Cista_Sicherung_' + (S.name || '').replace(/\W+/g, '_') + '_' + dkey() + '.json', JSON.stringify({ typ: 'cista-schueler', stand: dkey(), daten: S }), 'application/json'); },
@@ -2851,7 +3011,7 @@ const AKT = {
     const li = p && p.liste && listeAus(p.liste)[0]; if (li) opt.push('x' + p.liste);
     const fe = w.ferien && ferienMoeglich(p) ? p.ferien : null;
     if (fe) opt.push('f' + [datumKurz(heute < p.ab ? heute : p.ab), datumKurz(fe.bis), fe.tage, fe.extra].join('_'));
-    const korr = korrekturOptionen(wk); opt.push(...korr); const ki = korrekturInfo(korr);
+    const korr = korrekturOptionen(wk); opt.push(...korr); const ki = korrekturInfo(korr); opt.push(...vlOptionen(wk));
     const c = wochenCode(wk, w.lek, alle, w.themen, opt);
     const korrHTML = ki.schueler ? `<span class="small">Enthält deine Prüfentscheidungen (${ki.ds.join(', ')}) für ${ki.schueler} Schüler – deren Ergebnis wird beim Scannen endgültig.</span>${ki.offen ? `<span class="small" style="color:var(--err)"><b>Noch ${ki.offen} Antwort${ki.offen > 1 ? 'en' : ''} nicht geprüft.</b> Prüfe zuerst unter „Liste“ und erzeuge den Code dann neu.</span>` : ''}` : '';
     $('#wochen-qr').innerHTML = `<div class="qr gross">${qrSvg(c)}${korrHTML}<b>${alle.length} Vokabeln · ${p && p.ka ? 'Klassenarbeit' : 'Abfrage'} am ${fmtD(wk)}</b><span class="small">${w.themen.length ? w.themen.map(t => esc(THEMEN[t].name)).join(' · ') : 'ohne Grammatik'}</span>${fe ? `<span class="small">Ferienprogramm: Wiederholung ${esc(extraText(fe.extra))} · ${fe.tage} Tage à ${CFG.zielMin} Min → +1 Punkt</span>` : ''}${li ? `<span class="small">Dazu als eigene Rubrik: ${esc(li.label)} (${li.ids.length} Wörter aus früheren Lektionen, ${esc(WDH_LISTEN[p.liste].quelle)})</span>` : ''}<span class="small muted">${frueher.length ? 'Aus früheren Lektionen: ' + frueher.map(i => esc(V[i].lat)).join(', ') : ''}</span></div>`;
