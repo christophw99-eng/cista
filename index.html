@@ -353,6 +353,49 @@ table.noten{width:auto;min-width:240px}
 .d-knopf{min-height:58px;border-radius:14px;border:0;font-weight:700;font-size:1.05rem;color:#fff}
 .d-knopf.nein{background:var(--err)}.d-knopf.ja{background:var(--ok)}
 .d-rueck{min-height:1.6em;text-align:center}
+/* Karteikasten (Umbau 14.12.2026): fünf Fächer, Karte vorne/hinten, Einblendung beim Wandern */
+.kk-kasten{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;align-items:end}
+.kk-fach{position:relative;display:grid;justify-items:center;gap:1px;padding:8px 4px 6px;border:2px solid #8a6a3a;border-top:0;border-radius:0 0 10px 10px;background:linear-gradient(180deg,#f3e6c8,#e2cc9b);box-shadow:inset 0 6px 0 rgba(0,0,0,.08);transition:transform .25s}
+.kk-fach:nth-child(1){min-height:64px}.kk-fach:nth-child(2){min-height:70px}.kk-fach:nth-child(3){min-height:78px}.kk-fach:nth-child(4){min-height:86px}.kk-fach:nth-child(5){min-height:94px}
+.kk-fach::before{content:"";position:absolute;left:10%;right:10%;top:-7px;height:7px;border-radius:3px 3px 0 0;background:repeating-linear-gradient(90deg,#fffaf0 0 6px,#ead9b5 6px 8px)}
+.kk-fach b{font:700 1.35rem/1 var(--f-disp);color:var(--stein)}
+.kk-fn{font-size:.72rem;font-weight:700;color:#6b4d22;text-transform:uppercase;letter-spacing:.04em}
+.kk-name{font-size:.72rem;color:#6b4d22}
+.kk-fach:nth-child(5){background:linear-gradient(180deg,#e6f1df,#c9e0bd);border-color:var(--ok)}
+.kk-fach.akt{outline:3px solid var(--gold);outline-offset:2px}
+.kk-fach.ziel{animation:kkZiel .9s ease}
+.kk-fach.zurueck{animation:kkZurueck .9s ease}
+@keyframes kkZiel{0%{transform:none}30%{transform:translateY(-8px) scale(1.08);box-shadow:0 0 0 4px var(--ok-h)}100%{transform:none}}
+@keyframes kkZurueck{0%{transform:none}20%{transform:translateX(-5px)}40%{transform:translateX(5px)}60%{transform:translateX(-3px);box-shadow:0 0 0 4px var(--err-h)}100%{transform:none}}
+.kk-leiste{display:flex;justify-content:space-between;font-size:.75rem;color:var(--stein-2);margin:4px 2px 10px}
+.kk-buehne{position:relative}
+.kk-karte{display:grid;gap:10px;justify-items:center;align-content:center;min-height:230px;padding:22px 18px;background:#fffdf7;border:1px solid var(--perg-2);border-radius:14px;box-shadow:0 6px 18px rgba(61,52,53,.14),inset 0 34px 0 -33px #c62f2f;background-image:repeating-linear-gradient(180deg,transparent 0 31px,#e4edf6 31px 32px);transition:transform .17s ease-in}
+.kk-karte.dreh{transform:rotateY(90deg)}
+.kk-lat{font-size:2.1rem;color:var(--tinte);text-align:center}
+.kk-hinweis{font-size:.8rem;color:var(--stein-2);text-align:center}
+.kk-karte .ein-feld{max-width:420px;text-align:center}
+.kk-karte.hinten{justify-items:stretch;align-content:start;text-align:left}
+.kk-bed{color:#1E6B34;font-size:1.25rem;font-weight:600}
+.kk-bed ol{margin:0;padding-left:1.5em}
+.kk-formen{color:#1F4E79;font-size:1rem;padding-bottom:8px;border-bottom:2px solid var(--perg-2)}
+.kk-formen .lat{font-weight:700}
+.kk-hilfe{display:grid;gap:8px;color:#9B1C1C;font-size:.95rem}
+.kk-merk{display:grid;gap:4px}
+.kk-merk textarea{width:100%;min-height:52px;font:inherit;color:var(--tinte);border:1px dashed #c99;border-radius:8px;padding:6px 8px;background:#fff}
+.kk-mal{display:grid;gap:6px;justify-items:start}
+.kk-mal canvas{width:100%;max-width:480px;aspect-ratio:2/1;background:#fff;border:1px dashed #c99;border-radius:8px;touch-action:none}
+.kk-bild{width:100%;max-width:300px;border:1px solid #ecd;border-radius:8px;background:#fff}
+.kk-bild-klein{max-width:200px;border-radius:6px;background:#fff}
+.kk-tippbox{display:grid;gap:4px;max-width:440px;padding:8px 12px;border-radius:10px;background:#fbeaea;color:#9B1C1C;font-size:.95rem;text-align:center}
+.kk-antwort{padding:6px 10px;border-radius:8px;background:var(--perg)}
+.kk-antwort.ok{background:var(--ok-h)}.kk-antwort.no{background:var(--err-h)}
+.kk-knoepfe{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:12px}
+.kk-blende{position:absolute;left:50%;top:14px;transform:translateX(-50%);z-index:3;pointer-events:none;animation:kkBlende 1.6s ease forwards}
+.kk-blende>div{display:grid;gap:2px;padding:10px 18px;border-radius:999px;font-weight:700;font-size:1.1rem;color:#fff;text-align:center;box-shadow:0 6px 16px rgba(0,0,0,.2);white-space:nowrap}
+.kk-blende small{font-weight:400;font-size:.8rem;white-space:normal}
+.kk-blende.auf>div{background:var(--ok)}.kk-blende.ab>div{background:var(--err)}.kk-blende.halt>div{background:#8a6a3a}
+@keyframes kkBlende{0%{opacity:0;transform:translate(-50%,10px) scale(.9)}15%{opacity:1;transform:translate(-50%,0) scale(1)}80%{opacity:1}100%{opacity:0;transform:translate(-50%,-14px)}}
+@media (prefers-reduced-motion:reduce){.kk-blende,.kk-fach.ziel,.kk-fach.zurueck{animation:none}.kk-blende{opacity:1}.kk-karte{transition:none}}
 </style></head><body>
 <header class="kopf"><div class="kopf-in"><div class="marke">Cista<small>Lateinkiste</small></div><div class="wer" id="wer"></div></div></header>
 <main id="main"></main>
@@ -573,7 +616,7 @@ const CFG = {
   zielVokFaktor: 2,         // jede Wochenkarte etwa zweimal
   zielVokMax: 60,           // höchstens so viele Vokabel-Antworten als Wochenziel
   vorlageLektion: 17,
-  fassung: '07.12.2026 · L. 17'   // wird im Tab „Kurs“ und bei Fehlermeldungen angezeigt
+  fassung: '14.12.2026 · L. 17'   // wird im Tab „Kurs“ und bei Fehlermeldungen angezeigt
 };
 
 /* ---------- Hilfsfunktionen ---------- */
@@ -621,9 +664,11 @@ function vorlageDeck(l = CFG.vorlageLektion) {
 function wortSatz(name) {
   if (WDH_LISTEN[name]) { const li = listeAus(name)[0]; return li ? li.ids : []; }   // ganze Wiederholungsliste als Wochenwortschatz (Woche 7)
   // L. 17 (Christoph, 7.12.2026): Lernwortschatz in Textreihenfolge; Woche 8 = Z. 1–11 (gravis … rēgius)
-  if (name === 'l17a' || name === 'l17') {
-    const w17 = V.filter(v => v.l === 17 && !v.f.includes('e'));
-    return (name === 'l17a' ? w17.slice(0, w17.findIndex(v => v.lat === 'rēgius') + 1) : w17).map(v => v.i);
+  // Woche 9 (Christoph, 14.12.2026): 'l17b' = Z. 1–11 + die übrigen Adjektive aus L. 17 (audāx, fēlīx, ingēns, celer, ācer)
+  if (name === 'l17a' || name === 'l17b' || name === 'l17') {
+    const w17 = V.filter(v => v.l === 17 && !v.f.includes('e')), bis = w17.findIndex(v => v.lat === 'rēgius') + 1;
+    if (name === 'l17b') return [...w17.slice(0, bis), ...w17.slice(bis).filter(v => ADJ_W9.includes(v.lat))].map(v => v.i);
+    return (name === 'l17a' ? w17.slice(0, bis) : w17).map(v => v.i);
   }
   const w = V.filter(v => v.l === 16 && !v.f.includes('e')); const pos = lat => w.findIndex(v => v.lat === lat);
   if (name === 'z0') return w.slice(0, pos('quī') + 1).map(v => v.i);                          // Z. 1–8 + quī
@@ -678,6 +723,8 @@ function listeAus(key) {
 }
 // Sonderfall: Abfrage nur mit Grammatik (Thema: Anzahl Aufgaben), z. B. nach den Ferien
 const NUR_GRAMMATIK = { '2026-10-26': { p16: 7, p15: 3 } };
+// Andere Gewichtung einer Abfrage (Christoph, 14.12.2026): Woche 9 = 5 Vokabeln + Formen-Aufgaben + 9 Adjektivformen
+const ABFRAGE_MIX = { '2026-12-21': { v: 5, g: 9 } };
 // Wochenvorlagen der Einheit L. 16: Wochen-Code am Dienstag, Abfrage am Montag „bis“
 const PLAN = [
   { n: 1, ab: '2026-10-06', bis: '2026-10-26', titel: 'Woche 1 + Herbstferien', woerter: 'z1', wtext: 'Vokabeln Z. 1–10', themen: ['p16', 'p15'], wdh: 0,
@@ -694,7 +741,9 @@ const PLAN = [
   // Woche 7 (Christoph, 30.11.2026): noch nicht in L. 17 – Wiederholung der 55 bekannten Wörter aus dem Lektionstext L. 17; Abfrage nur Vokabeln
   { n: 7, ab: '2026-12-01', bis: '2026-12-07', titel: 'Woche 7 · Wiederholung für L. 17', woerter: 'c17', wtext: '55 bekannte Wörter aus dem Lektionstext L. 17 „Cato in Asien“ (Wiederholung aus L. 1–15, keine neuen)', themen: [], wdh: 0, wl: true },
   // Einheit L. 17 „Geben und Nehmen“ (Christoph, 7.12.2026): Woche 8 = Vokabeln Z. 1–11, Grammatik nur die gelernten Adjektive, ohne Kongruenz
-  { n: 8, ab: '2026-12-08', bis: '2026-12-14', titel: 'Woche 8 · L. 17 Z. 1–11', lek: 17, woerter: 'l17a', wtext: 'Vokabeln L. 17 Z. 1–11 (gravis … rēgius, 16 Wörter)', themen: ['b17'], wdh: 0 }
+  { n: 8, ab: '2026-12-08', bis: '2026-12-14', titel: 'Woche 8 · L. 17 Z. 1–11', lek: 17, woerter: 'l17a', wtext: 'Vokabeln L. 17 Z. 1–11 (gravis … rēgius, 16 Wörter)', themen: ['b17'], wdh: 0 },
+  // Woche 9 (Christoph, 14.12.2026): Schwerpunkt Formen – Adjektive der a-/o-Dekl. und der 3. Dekl.; Wörter Z. 1–11 + übrige Adjektive, noch nicht alle Wörter L. 17
+  { n: 9, ab: '2026-12-15', bis: '2026-12-21', titel: 'Woche 9 · Adjektive: Formen', lek: 17, woerter: 'l17b', wtext: 'Vokabeln L. 17 Z. 1–11 + audāx, fēlīx, ingēns, celer, ācer (21 Wörter)', themen: ['e17', 'o17'], wdh: 0 }
 ];
 // Zusatz-Wiederholung, z. B. '15+1-4' -> [{label:'L. 15', ids}, {label:'L. 1–4', ids}]
 function extraAus(txt) {
@@ -929,9 +978,17 @@ const ADJ3 = [
   ['gravis', 'gravis, grave', 'grav', 2], ['grandis', 'grandis, grande', 'grand', 2], ['illūstris', 'illūstris, illūstre', 'illūstr', 2],
   ['omnis', 'omnis, omne', 'omn', 2], ['singulāris', 'singulāris, singulāre', 'singulār', 2],
   ['audāx', 'audāx (Gen. audācis)', 'audāc', 1], ['fēlīx', 'fēlīx (Gen. fēlīcis)', 'fēlīc', 1], ['ingēns', 'ingēns (Gen. ingentis)', 'ingent', 1],
-  ['ācer', 'ācer, ācris, ācre', 'ācr', 3], ['celer', 'celer, celeris, celere', 'celer', 3]
+  ['ācer', 'ācer, ācris, ācre', 'ācr', 3], ['celer', 'celer, celeris, celere', 'celer', 3],
+  // Woche 9 (Christoph, 14.12.2026): Adjektive der a- und o-Deklination zum Wiederholen (typ 'o'); nur angehängt, damit alte Kennungen gültig bleiben
+  ['bonus', 'bonus, bona, bonum', 'bon', 'o'], ['magnus', 'magnus, magna, magnum', 'magn', 'o'], ['novus', 'novus, nova, novum', 'nov', 'o'],
+  ['varius', 'varius, varia, varium', 'vari', 'o'], ['rēgius', 'rēgius, rēgia, rēgium', 'rēgi', 'o'], ['miser', 'miser, misera, miserum', 'miser', 'o']
 ].map(([nom, lem, st, typ]) => ({ nom, lem, st, typ }));
 function adjFormen(a) {
+  if (a.typ === 'o') {
+    const e = (m, f, n) => [a.st + m, a.st + f, a.st + n];
+    return { Sg: [[a.nom, a.st + 'a', a.st + 'um'], e('ī', 'ae', 'ī'), e('ō', 'ae', 'ō'), e('um', 'am', 'um'), e('ō', 'ā', 'ō')],
+             Pl: [e('ī', 'ae', 'a'), e('ōrum', 'ārum', 'ōrum'), e('īs', 'īs', 'īs'), e('ōs', 'ās', 'a'), e('īs', 'īs', 'īs')] };
+  }
   const nSg = a.typ === 1 ? a.nom : a.st + 'e';
   return {
     Sg: [[a.typ === 2 ? a.st + 'is' : a.nom, a.typ === 3 ? a.st + 'is' : a.typ === 1 ? a.nom : a.st + 'is', nSg], Array(3).fill(a.st + 'is'), Array(3).fill(a.st + 'ī'), [a.st + 'em', a.st + 'em', nSg], Array(3).fill(a.st + 'ī')],
@@ -959,8 +1016,11 @@ const KONG = [
 // Woche 8 (Christoph, 7.12.2026): nur die schon gelernten Adjektive aus Z. 1–11, ohne Kongruenz-Aufgabe (noch zu schwer).
 // Eigene Kennung 'b' (gleiches Feld wie 'a', aber nie Kongruenz).
 const ADJ_Z11 = ['gravis', 'grandis', 'illūstris', 'omnis', 'singulāris'];
-function adjFrage(ni, art, ohneKong) {
-  const z = AJF[ni], a = ADJ3[z.ai], pre = ohneKong ? 'b' : 'a';
+// Woche 9: Formen aller Adjektive (3. Dekl. 'e', a-/o-Dekl. 'o'), ohne Kongruenz
+const ADJ_W9 = ['audāx', 'fēlīx', 'ingēns', 'celer', 'ācer'];
+const ist3 = x => ADJ3[x.ai].typ !== 'o';
+function adjFrage(ni, art, ohneKong, kenn) {
+  const z = AJF[ni], a = ADJ3[z.ai], pre = kenn || (ohneKong ? 'b' : 'a');
   if (ohneKong && art === 'kg') art = 'ue';
   const aehnlich = x => (x.k === z.k ? 2 : 0) + (x.nu === z.nu ? 1 : 0) + (x.g === z.g ? 1 : 0) + Math.random();
   const andere = () => { const f = []; AJF.filter(x => x.ai === z.ai && x.form !== z.form).sort((p, q) => aehnlich(q) - aehnlich(p)).forEach(x => { if (f.length < 3 && !f.includes(x.form)) f.push(x.form); }); return f; };
@@ -985,7 +1045,9 @@ function adjFrage(ni, art, ohneKong) {
 }
 // Grammatikthemen, die die Lehrkraft pro Woche auswählt
 const THEMEN = {
-  a17: { name: 'Adjektive der 3. Deklination', l: 17, ids: AJF.map((_, i) => 'a' + i) },
+  a17: { name: 'Adjektive der 3. Deklination', l: 17, ids: AJF.map((x, i) => ist3(x) ? 'a' + i : null).filter(Boolean) },
+  e17: { name: 'Adjektive der 3. Deklination – Formen (alle aus L. 17)', l: 17, ids: AJF.map((x, i) => ist3(x) ? 'e' + i : null).filter(Boolean) },
+  o17: { name: 'Adjektive der a- und o-Deklination – Formen (bonus, magnus, novus, varius, rēgius, miser)', l: 17, ids: AJF.map((x, i) => ist3(x) ? null : 'o' + i).filter(Boolean) },
   b17: { name: 'Adjektive der 3. Deklination – Formen (gravis, grandis, illūstris, omnis, singulāris)', l: 17, ids: AJF.map((x, i) => ADJ_Z11.includes(ADJ3[x.ai].nom) ? 'b' + i : null).filter(Boolean) },
   p16: { name: 'Perfekt und Plusquamperfekt Passiv', l: 16, ids: PPPV.map((_, i) => 'p' + i) },
   f16: { name: 'Relativpronomen – Formen', l: 16, ids: RPF.map((_, i) => 'f' + i) },
@@ -998,8 +1060,8 @@ const THEMEN = {
 const THEMEN_STANDARD = ['p16', 'r16', 'm16'];
 // Abfragesätze (aus AB 04, AB 05, Lektionstext) – nur in der echten Montagsabfrage (Christoph, 3.11.2026)
 const ABFRAGE_SAETZE = RELS.map((_, i) => 'r' + i);
-const themaVon = id => ({ v: 'vok', g: 'vok', a: 'a17', b: 'b17', p: 'p16', r: 'r16', u: 'r16', m: 'm16', q: 'p15', s: 's16', f: 'f16', z: 'z16' })[id[0]];
-const gueltig = id => { const n = +id.slice(1); return Number.isInteger(n) && n >= 0 && !!({ v: V, a: AJF, b: AJF, p: PPPV, r: RELS, u: RELS_UEB, m: FASS, q: PRAES, s: STAMM, f: RPF, z: VERBEN }[id[0]] || [])[n]; };
+const themaVon = id => ({ v: 'vok', g: 'vok', a: 'a17', b: 'b17', e: 'e17', o: 'o17', p: 'p16', r: 'r16', u: 'r16', m: 'm16', q: 'p15', s: 's16', f: 'f16', z: 'z16' })[id[0]];
+const gueltig = id => { const n = +id.slice(1); return Number.isInteger(n) && n >= 0 && !!({ v: V, a: AJF, b: AJF, e: AJF, o: AJF, p: PPPV, r: RELS, u: RELS_UEB, m: FASS, q: PRAES, s: STAMM, f: RPF, z: VERBEN }[id[0]] || [])[n]; };
 // Relativpronomen im Satz (Umbau 17.11.2026, Wunsch der Schüler: Einsetzen war zu schwer).
 // Statt einzusetzen, erkennen die Schüler das Relativpronomen im fertigen Satz – in zwei Aufgabenarten:
 //   'ue' = Bezugswort finden (daraus Genus und Numerus) · 'be' = Relativpronomen in diesem Satz bestimmen (Kasus aus dem Relativsatz)
@@ -1075,6 +1137,7 @@ function frageAus(id, art) {
   if (id[0] === 'v') return vokFrage(n);
   if (id[0] === 'a') return adjFrage(n, art);
   if (id[0] === 'b') return adjFrage(n, art, true);
+  if (id[0] === 'e' || id[0] === 'o') return adjFrage(n, art, true, id[0]);
   if (id[0] === 'p') return passivForm(n, art);
   if (id[0] === 'r') return relFrage(n, art);
   if (id[0] === 'u') return uebSatzFrage(n, art);
@@ -1193,7 +1256,7 @@ function idLabel(id) {
   if (id[0] === 'r') return 'Relativpronomen: ' + RELS[n][1][0] + ' (' + (RELS[n][4] || 'Abfrage') + ')';
   if (id[0] === 'u') return 'Relativpronomen (Übung): ' + RELS_UEB[n][1][0];
   if (id[0] === 'f') return 'Relativpronomen ' + RPF[n].label + ' = ' + RPF[n].form;
-  if (id[0] === 'a' || id[0] === 'b') return 'Adjektiv ' + ADJ3[AJF[n].ai].nom + ': ' + AJF[n].label + ' = ' + AJF[n].form;
+  if ('abeo'.includes(id[0])) return 'Adjektiv ' + ADJ3[AJF[n].ai].nom + ': ' + AJF[n].label + ' = ' + AJF[n].form;
   if (id[0] === 'm') return 'Mini-Satz ' + (n + 1);
   if (id[0] === 'q') return 'Passiv L. 15: ' + PRAES[n][1] + '-';
   return id;
@@ -1240,14 +1303,25 @@ function ladeT() { T = store.get('lehrer', null) || { roster: [], results: {}, d
 function speichereT() { store.set('lehrer', T); }
 
 /* ---------- Übungsprotokoll ---------- */
-function protokoll(id, ok) {
+// Karteikasten mit Zeitabständen (Christoph, 14.12.2026): Aufstieg nur, wenn die Karte fällig ist; höchstens ein Aufstieg pro Tag
+// (außer aus Fach 1). Falsch → Fach 1, heute noch einmal. „halten“ = mit Tipp gewusst: bleibt im Fach, morgen wieder.
+// Abstände in Tagen je Fach; bei wenigen Karten (≤ 30) kürzer – die Karten kommen öfter und wandern langsamer.
+const KK_ABSTAND = { klein: [0, 0, 1, 1, 2, 3], gross: [0, 0, 1, 2, 4, 7] };
+const KK_NAMEN = ['neu', 'geübt', 'fast', 'gut', 'sitzt'];
+const kkFach = id => (S.box && S.box[id]) || 1;
+const kkFaellig = (id, heute = dkey()) => { const d = (S.faellig || {})[id]; return !d || d <= heute; };
+function kkAbstand(f) { return (karteiPool().length <= 30 ? KK_ABSTAND.klein : KK_ABSTAND.gross)[f]; }
+function protokoll(id, ok, halten) {
   const now = Date.now(); const gap = (now - (S.last || 0)) / 1000;
   const plus = gap <= 90 ? Math.min(gap, 45) : 8;   // nur echte Übungszeit: Pausen über 90 s zählen nicht
   S.last = now;
   const k = dkey(); const d = S.days[k] || (S.days[k] = { s: 0, n: 0, k: 0 });
   d.s += plus; d.n++; if (ok) d.k++;
   const th = id[0] === 'v' && !deckIds().includes(+id.slice(1)) ? 'wdh' : themaVon(id); d.t = d.t || {}; d.t[th] = (d.t[th] || 0) + 1;
-  const b = S.box[id] || 1; S.box[id] = ok ? Math.min(5, b + 1) : 1;
+  const b = S.box[id] || 1; S.faellig = S.faellig || {}; S.auf = S.auf || {};
+  if (!ok) { S.box[id] = 1; S.faellig[id] = k; }
+  else if (halten) S.faellig[id] = addDays(k, 1);
+  else if (kkFaellig(id, k) && (b === 1 || S.auf[id] !== k)) { const n = Math.min(5, b + 1); S.box[id] = n; S.auf[id] = k; S.faellig[id] = addDays(k, kkAbstand(n)); }
   speichereS(); serieBadge();
 }
 function wochenSumme(stu, wk) {
@@ -1672,7 +1746,7 @@ RENDER.ueben = () => {
     <button class="kachel haupt daumen-kachel" data-akt="spielDaumen"><b>Daumen hoch?</b><span>Wie in der Arena: Stimmt die Bedeutung? Wische nach rechts oder links – so viele Wörter wie möglich in 60 Sekunden.</span><span class="mini-daumen" aria-hidden="true">👍👎</span></button>
     <button class="kachel haupt meteor-kachel" data-akt="spielMeteor"><b>Meteor auf das Kapitol</b><span>Lateinische Wörter stürzen auf Rom. Tippe die Bedeutung ein, bevor sie einschlagen – genau wie in der Abfrage.</span><span class="mini-meteor" aria-hidden="true"><i></i><i></i><i></i></span></button>
     <button class="kachel" data-akt="schnellrunde"><b>Schnellrunde</b><span>10 gemischte Fragen aus deinen Vokabeln und der Grammatik der Woche.</span></button>
-    <button class="kachel" data-akt="kartei"><b>Karteikasten</b><span>Karte umdrehen und selbst einschätzen. Was sitzt, wandert ins nächste Fach.</span></button>
+    <button class="kachel" data-akt="kartei"><b>Karteikasten</b><span>Vorne Latein, hinten Bedeutung und Lernhilfen. Was sitzt, wandert ins nächste Fach. <b class="num" style="font:inherit;color:var(--rot-d)">Heute fällig: ${karteiFaelligZahl()}</b></span></button>
     <button class="kachel" data-akt="tippTraining" style="grid-column:1/-1"><b>Tipp-Training · wie in der Abfrage</b><span>Bedeutungen, Stammformen bzw. Genitiv und Genus${aktiveThemen().includes('f16') ? ' und Formen des Relativpronomens' : ''} eintippen – genau so, wie es in der Montagsabfrage drankommt.</span></button>
     ${th.length ? `<button class="kachel" data-akt="formen" style="grid-column:1/-1"><b>Grammatik-Training</b><span>${th.map(t => esc(THEMEN[t].name)).join(' · ')}</span></button>` : ''}
     ${S.deck && S.deck.extra && S.deck.extra.length ? `<button class="kachel" data-akt="wdhRunde" style="grid-column:1/-1"><b>${esc(wdhTitel(S.deck))}</b><span>${wdhListe(S.deck) ? `${S.deck.extra[0].ids.length} Wörter aus früheren Lektionen, die im ${esc(wdhListe(S.deck).quelle)} vorkommen · 10 Fragen` : `Vokabeln aus ${esc(wdhName(S.deck))} · 10 Fragen · freiwillig${S.deck.ferien ? ', zählt fürs Ferienprogramm' : ''}`}</span></button>` : ''}
@@ -1836,23 +1910,164 @@ function rundeEnde() {
   <div class="reihe" style="justify-content:center"><button class="knopf" data-akt="nochmal">Noch eine Runde</button><button class="knopf leer" data-akt="ovZu">Fertig</button></div></div>`;
 }
 
-// Karteikasten
+// Karteikasten (Umbau 14.12.2026 nach Christophs Präsentation „Gestaltung der Vokabelkartei“):
+// Vorderseite nur Latein; Rückseite: Bedeutungen (nummeriert), Formen, Lernhilfen (vorgegeben, eigene Eselsbrücke, eigenes Bild).
+// Fällige Karten zuerst, nach Fach; Fach 4–5 wird eingetippt; Tipp-Knopf: gewusst mit Tipp = kein Aufstieg.
+const LERNHILFE = {
+  'gravis': 'Dt.: gravierend, Gravitation (Schwerkraft) · engl.: grave (ernst)',
+  'comes': 'frz.: comte, engl.: count (Graf) – ursprünglich der Begleiter des Kaisers',
+  'prōvincia': 'Dt.: Provinz · frz.: Provence',
+  'grandis': 'Dt.: grandios · frz.: grand · engl.: grand',
+  'mōs': 'Dt.: Moral, moralisch (was zur guten Sitte gehört)',
+  'illūstris': 'Dt.: illuster, Illustrierte · engl.: illustrious',
+  'cōgnōscere': 'Dt.: inkognito (= unerkannt) · engl.: recognize',
+  'varius': 'Dt.: Variante, variieren · engl.: various',
+  'dīvidere': 'Dt.: Division, Dividende · engl.: divide',
+  'omnis': 'Dt.: Omnibus (= „für alle“)',
+  'singulāris': 'Dt.: Singular, singulär · engl.: single',
+  'vās': 'Dt.: Vase',
+  'ubī': 'Achtung: «ubī» mit Perfekt = als, sobald – die Frage «ubi?» heißt wo?',
+  'rēgius': 'Lat.: von rēx, rēgis (König)',
+  'audāx': 'engl.: audacious (kühn), audacity · Lat.: audēre (wagen)',
+  'audēre': 'Lat.: audāx (wagemutig) – wer audāx ist, audet',
+  'agere': 'Dt.: Agent, aktiv · engl.: act',
+  'alius': 'Dt.: Alias (anders genannt), Alibi (anderswo)',
+  'modus': 'Dt.: Modus, Mode · engl.: mode',
+  'mittere': 'Dt.: Mission (Aussendung) · engl.: mission',
+  'fēlīx': 'Der Name Felix = der Glückliche',
+  'celer': 'Dt.: Akzeleration (Beschleunigung) · engl.: accelerate',
+  'parāre': 'Dt.: parat, Präparat, Reparatur · engl.: prepare',
+  'tandem': 'Bild: Zwei fahren nach der Schule auf dem Tandem nach Hause – endlich!',
+  'mōnstrāre': 'Dt.: Demonstration',
+  'pecūnia': 'Lat.: «Pecūnia nōn olet.» – Geld stinkt nicht.',
+  'aqua': 'Dt.: Aquarium · „Bon-aqua“ = gutes Wasser',
+  'monumentum': 'Dt.: Monument',
+  'exīre': 'engl.: exit',
+  'labōrāre': 'Dt.: Labor · engl.: Labour Party · Lat.: «Ōrā et labōrā!»'
+};
+const kkBilderKey = () => sKey() + '_bilder';
+const kkBild = vi => (store.get(kkBilderKey(), {}) || {})[vi];
+function kkBildSetzen(vi, url) { const b = store.get(kkBilderKey(), {}) || {}; if (url) b[vi] = url; else delete b[vi]; store.set(kkBilderKey(), b); }
+function karteiPool() {
+  const d = S.deck; const pf = deckIds().map(i => 'v' + i);
+  if (!d || !d.extra || !d.extra.length) return pf;
+  const w = S.wdhWahl || 'mix'; if (w === 'woche') return pf;
+  const g = d.extra.find(x => x.label === w);
+  const ex = (g ? g.ids : d.extra.flatMap(x => x.ids)).map(i => 'v' + i);
+  return g ? ex : [...pf, ...ex.filter(x => !pf.includes(x))];
+}
+const karteiFaelligZahl = () => karteiPool().filter(id => kkFaellig(id)).length;
+function kkZaehlen(pool) { const z = [0, 0, 0, 0, 0]; pool.forEach(id => z[kkFach(id) - 1]++); return z; }
+const kkWann = n => n <= 0 ? 'heute' : n === 1 ? 'morgen' : n === 2 ? 'übermorgen' : 'in ' + n + ' Tagen';
 function karteiStarten() {
-  SITZ = { art: 'kartei', zuletzt: [], n: 0 };
+  const pool = karteiPool(), heute = dkey();
+  const f = pool.filter(id => kkFaellig(id, heute));
+  const schlange = [1, 2, 3, 4, 5].flatMap(n => shuffle(f.filter(id => kkFach(id) === n)));
+  SITZ = { art: 'kartei', pool, schlange, frei: false, n: 0, auf: 0, ab: 0, halt: 0, zuletzt: [] };
   ovOeffnen('Karteikasten'); karteiKarte();
 }
+function kastenHTML(akt) {
+  const z = kkZaehlen(SITZ.pool);
+  return `<div class="kk-kasten" id="kk-kasten" aria-label="Karteikasten: ${z.map((n, i) => 'Fach ' + (i + 1) + ': ' + n).join(', ')}">${z.map((n, i) => `<div class="kk-fach ${i + 1 === akt ? 'akt' : ''}" data-f="${i + 1}"><span class="kk-fn">Fach ${i + 1}</span><b class="num">${n}</b><span class="kk-name">${KK_NAMEN[i]}</span></div>`).join('')}</div>
+  <div class="kk-leiste"><span>← kommt oft dran</span><span>sitzt →</span></div>`;
+}
+function kastenAktualisieren(ziel, cls) {
+  const z = kkZaehlen(SITZ.pool);
+  document.querySelectorAll('#kk-kasten .kk-fach').forEach((el, i) => { el.querySelector('b').textContent = z[i]; el.classList.remove('akt', 'ziel', 'zurueck'); if (i + 1 === ziel) { void el.offsetWidth; el.classList.add(cls); } });
+}
+function kkHilfeText(vi) { const v = V[vi]; return [LERNHILFE[v.lat], (S.merk || {})[vi]].filter(Boolean); }
 function karteiKarte() {
-  const s = SITZ; const id = vokZiehen(s.zuletzt); s.zuletzt = [id, ...s.zuletzt].slice(0, 4); s.id = id;
-  const v = V[+id.slice(1)]; const b = S.box[id] || 1;
-  $('#ov-info').textContent = `${s.n} Karten`;
-  $('#ov-inhalt').innerHTML = `<div class="faecher" aria-label="Fach ${b} von 5">${[1, 2, 3, 4, 5].map(i => `<i class="${i <= b ? 'an' : ''}"></i>`).join('')}</div>
-  <div class="karte" id="karte"><div class="karte-in"><div class="seite vorne"><span class="lat">${esc(v.lat)}</span><span class="muted">${esc(v.gram)}</span><span class="small muted">${lekName(v.l)}</span></div>
-  <div class="seite hinten"><span class="de">${esc(v.de)}</span><span class="small" style="color:var(--perg-2)">${esc(v.lat)}, ${esc(v.gram)}</span></div></div></div>
-  <div id="kartei-knoepfe" class="reihe" style="justify-content:center"><button class="knopf" data-akt="umdrehen">Umdrehen</button></div>`;
+  const s = SITZ; if (!s || s.art !== 'kartei') return;
+  if (!s.frei && !s.schlange.length) return karteiFertig();
+  const id = s.frei ? naechste(s.pool, s.zuletzt) : s.schlange.shift();
+  s.zuletzt = [id, ...s.zuletzt].slice(0, Math.min(4, s.pool.length - 1)); s.id = id; s.tipp = false; s.beantwortet = false;
+  const vi = +id.slice(1), v = V[vi], f = kkFach(id), tippen = f >= 4;
+  const hilfe = kkHilfeText(vi).length || kkBild(vi);
+  $('#ov-info').textContent = s.frei ? 'freies Üben' : `noch ${s.schlange.length + 1} fällig`;
+  $('#ov-inhalt').innerHTML = kastenHTML(f) + `<div class="kk-buehne" id="kk-buehne"><div class="kk-karte vorne" id="karte">
+    <span class="kk-hinweis">${lekName(v.l)} · Fach ${f}</span><span class="lat kk-lat">${esc(v.lat)}</span>
+    <span class="kk-hinweis">${tippen ? 'Fach ' + f + ': Tippe die Bedeutung ein.' : 'Erst im Kopf antworten, dann umdrehen.'}</span>
+    ${tippen ? `<input id="kk-ein" class="ein-feld" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="deutsche Bedeutung" enterkeyhint="done">` : ''}
+    <div id="kk-tipp"></div></div></div>
+  <div id="kartei-knoepfe" class="kk-knoepfe">${tippen ? '<button class="knopf" data-akt="kkPruefen">Prüfen</button>' : '<button class="knopf" data-akt="umdrehen">Umdrehen</button>'}${hilfe ? '<button class="knopf leer" data-akt="kkTipp">Tipp</button>' : ''}</div>`;
+  const e = $('#kk-ein'); if (e) { e.focus(); e.onkeydown = ev => { if (ev.key === 'Enter') karteiPruefen(); }; }
+}
+function karteiTipp() {
+  const s = SITZ; if (!s || s.beantwortet) return; s.tipp = true;
+  const vi = +s.id.slice(1), b = kkBild(vi);
+  $('#kk-tipp').innerHTML = `<div class="kk-tippbox">${kkHilfeText(vi).map(t => '<div>' + esc(t) + '</div>').join('')}${b ? `<img src="${b}" alt="Dein Bild" class="kk-bild-klein">` : ''}<div class="small">Mit Tipp gewusst = die Karte bleibt im Fach.</div></div>`;
+  const k = document.querySelector('[data-akt="kkTipp"]'); if (k) k.remove();
+}
+function rueckseiteHTML(vi, antwort) {
+  const v = V[vi], bed = v.de.split(';').map(x => x.trim()).filter(Boolean), b = kkBild(vi);
+  return `${antwort || ''}<div class="kk-bed">${bed.length > 1 ? '<ol>' + bed.map(x => '<li>' + esc(x) + '</li>').join('') + '</ol>' : esc(v.de)}</div>
+  <div class="kk-formen"><span class="lat">${esc(v.lat)}</span>${v.gram ? ', ' + esc(v.gram) : ''}</div>
+  <div class="kk-hilfe">${LERNHILFE[v.lat] ? `<div><b>Lernhilfe:</b> ${esc(LERNHILFE[v.lat])}</div>` : ''}
+    <label class="kk-merk"><b>Meine Eselsbrücke</b><textarea id="kk-merk" maxlength="200" placeholder="Woran erinnert dich das Wort?">${esc((S.merk || {})[vi] || '')}</textarea></label>
+    <div class="kk-mal" id="kk-mal">${b ? `<img src="${b}" alt="Dein Bild zum Wort" class="kk-bild"><button class="knopf klein leer" data-akt="kkMalen">Bild neu malen</button>` : '<button class="knopf klein leer" data-akt="kkMalen">✏️ Bild zum Wort malen</button>'}</div></div>`;
+}
+function kkMerkSichern() { const t = $('#kk-merk'), s = SITZ; if (!t || !s) return; const vi = +s.id.slice(1), w = t.value.trim().slice(0, 200); S.merk = S.merk || {}; if (w) S.merk[vi] = w; else delete S.merk[vi]; speichereS(); }
+function karteiDrehen(antwort) {
+  const k = $('#karte'), vi = +SITZ.id.slice(1); k.classList.add('dreh');
+  setTimeout(() => { k.classList.remove('vorne'); k.classList.add('hinten'); k.innerHTML = rueckseiteHTML(vi, antwort); const t = $('#kk-merk'); if (t) t.onchange = kkMerkSichern; }, 170);
+  setTimeout(() => k.classList.remove('dreh'), 360);
 }
 function karteiUmdrehen() {
-  $('#karte').classList.add('um');
+  karteiDrehen();
   $('#kartei-knoepfe').innerHTML = `<button class="knopf" style="background:var(--ok)" data-akt="gewusst" data-ok="1">Gewusst</button><button class="knopf" style="background:var(--err)" data-akt="gewusst" data-ok="0">Noch nicht</button>`;
+}
+function karteiPruefen() {
+  const s = SITZ, e = $('#kk-ein'); if (!s || s.beantwortet || !e) return;
+  const txt = e.value.trim(); if (!txt) { e.focus(); return; }
+  const st = bedeutungPruefen(+s.id.slice(1), txt);
+  const zeile = `<div class="kk-antwort ${st}">Deine Antwort: <b>${esc(txt)}</b> ${st === 'ok' ? '✓' : st === 'no' ? '✗' : '– vergleiche selbst'}</div>`;
+  karteiDrehen(zeile);
+  if (st === 'pr') { $('#kartei-knoepfe').innerHTML = '<button class="knopf" style="background:var(--ok)" data-akt="kkSelbst" data-ok="1">Meine Antwort stimmt</button><button class="knopf" style="background:var(--err)" data-akt="kkSelbst" data-ok="0">Stimmt nicht</button>'; return; }
+  setTimeout(() => kkAntwort(st === 'ok', false), 380);
+}
+function kkAntwort(ok, weiterAuto) {
+  const s = SITZ; if (!s || s.art !== 'kartei' || s.beantwortet) return; s.beantwortet = true;
+  kkMerkSichern();
+  const id = s.id, vor = kkFach(id), faellig = kkFaellig(id);
+  protokoll(id, ok, ok && s.tipp);
+  const nach = kkFach(id); let art, text, sub = '';
+  if (!ok) { art = 'ab'; text = vor > 1 ? `↩ Zurück in Fach 1` : 'Bleibt in Fach 1'; sub = 'Die Karte kommt gleich noch einmal.'; s.ab++; if (!s.frei) s.schlange.splice(Math.min(3, s.schlange.length), 0, id); }
+  else if (s.tipp) { art = 'halt'; text = `Mit Tipp gewusst – bleibt in Fach ${vor}`; sub = 'Morgen kommt sie wieder. Schaffst du es dann ohne Tipp?'; s.halt++; }
+  else if (nach > vor) { art = 'auf'; text = `Fach ${vor} → Fach ${nach}`; sub = nach === 5 ? 'Sitzt! Sie kommt nur noch selten.' : `Gewusst! Sie kommt ${kkWann(kkAbstand(nach))} wieder.`; s.auf++; }
+  else { art = 'halt'; text = vor === 5 ? 'Bleibt in Fach 5 – sitzt.' : !faellig ? `Gewusst – bleibt in Fach ${vor}` : `Heute schon gewandert – bleibt in Fach ${vor}`; sub = !faellig ? 'Freies Üben zählt nicht fürs Wandern.' : 'Morgen geht es weiter.'; s.halt++; }
+  s.n++;
+  const bu = $('#kk-buehne');
+  if (bu) { const old = bu.querySelector('.kk-blende'); if (old) old.remove(); bu.insertAdjacentHTML('beforeend', `<div class="kk-blende ${art}" role="status"><div>${esc(text)}<small>${esc(sub)}</small></div></div>`); }
+  kastenAktualisieren(nach, ok ? (nach > vor || art === 'halt' ? 'ziel' : 'zurueck') : 'zurueck');
+  if (weiterAuto) { $('#kartei-knoepfe').innerHTML = ''; setTimeout(() => { if (SITZ === s && s.id === id) karteiKarte(); }, 1500); }
+  else $('#kartei-knoepfe').innerHTML = '<button class="knopf" data-akt="kkWeiter">Nächste Karte</button>';
+}
+function karteiFertig() {
+  const s = SITZ, z = kkZaehlen(s.pool), morgen = s.pool.filter(id => kkFaellig(id, addDays(dkey(), 1))).length, oben = z[3] + z[4];
+  $('#ov-info').textContent = '';
+  $('#ov-inhalt').innerHTML = kastenHTML(0) + `<div class="tafel" style="text-align:center;justify-items:center">
+    <span class="eyebrow">Karteikasten</span><h2>${s.n ? 'Für heute geschafft!' : 'Heute ist nichts fällig.'}</h2>
+    ${s.n ? `<p><b class="num">${s.auf}</b> Karten aufgestiegen · <b class="num">${s.ab}</b> zurück in Fach 1 · <b class="num">${s.halt}</b> geblieben</p>` : '<p>Alle Karten haben gerade Pause – so wirkt der Karteikasten.</p>'}
+    <p>In Fach 4 und 5: <b class="num">${oben} von ${s.pool.length}</b> Karten. Morgen fällig: <b class="num">${morgen}</b>.</p>
+    <p class="small muted">Lieber jeden Tag kurz als einmal lang: Morgen geht es weiter.</p>
+    <div class="reihe" style="justify-content:center"><button class="knopf leer" data-akt="kkFrei">Weiter üben (zählt nicht fürs Wandern)</button><button class="knopf" data-akt="ovZu">Fertig</button></div></div>`;
+}
+// Malfeld: ein Bild zum Wort (Präsentation: „Wörtermalen“), gespeichert getrennt vom Spielstand
+function kkMalen() {
+  const s = SITZ; if (!s) return; const vi = +s.id.slice(1); const m = $('#kk-mal'); if (!m) return;
+  m.innerHTML = `<canvas id="kk-canvas" width="480" height="240" aria-label="Malfeld"></canvas><div class="reihe"><button class="knopf klein" data-akt="kkMalFertig">Bild speichern</button><button class="knopf klein leer" data-akt="kkMalLoeschen">Löschen</button></div>`;
+  const c = $('#kk-canvas'), x = c.getContext('2d'); x.lineWidth = 4; x.lineCap = 'round'; x.lineJoin = 'round'; x.strokeStyle = '#1F4E79';
+  const alt = kkBild(vi); if (alt) { const im = new Image(); im.onload = () => x.drawImage(im, 0, 0); im.src = alt; }
+  let an = false; const pos = e => { const r = c.getBoundingClientRect(); return [(e.clientX - r.left) * c.width / r.width, (e.clientY - r.top) * c.height / r.height]; };
+  c.onpointerdown = e => { an = true; c.setPointerCapture(e.pointerId); x.beginPath(); x.moveTo(...pos(e)); };
+  c.onpointermove = e => { if (!an) return; x.lineTo(...pos(e)); x.stroke(); };
+  c.onpointerup = c.onpointercancel = () => { an = false; };
+}
+function kkMalFertig(leeren) {
+  const s = SITZ, c = $('#kk-canvas'); if (!s || !c) return; const vi = +s.id.slice(1);
+  kkBildSetzen(vi, leeren ? null : c.toDataURL('image/png'));
+  const b = kkBild(vi);
+  $('#kk-mal').innerHTML = b ? `<img src="${b}" alt="Dein Bild zum Wort" class="kk-bild"><button class="knopf klein leer" data-akt="kkMalen">Bild neu malen</button>` : '<button class="knopf klein leer" data-akt="kkMalen">✏️ Bild zum Wort malen</button>';
 }
 
 // Mauerbau
@@ -2384,8 +2599,9 @@ function abfragePlan(d) {
   const sonder = NUR_GRAMMATIK[abfrageMontag()];
   if (sonder) return { nV: 0, gram: Object.entries(sonder), sonder: true };
   const th = aktiveThemen(d); const vok = deckIds(d).length > 0;
-  const nG = th.length ? (vok ? CFG.abfrageTeil : CFG.abfrageEinzel) : 0;
-  const nV = vok ? (th.length ? CFG.abfrageTeil : CFG.abfrageEinzel) : 0;
+  const mix = d && ABFRAGE_MIX[d.week];
+  const nG = th.length ? (vok ? (mix ? mix.g : CFG.abfrageTeil) : CFG.abfrageEinzel) : 0;
+  const nV = vok ? (th.length ? (mix ? mix.v : CFG.abfrageTeil) : CFG.abfrageEinzel) : 0;
   const nF = vok ? Math.min(CFG.abfrageFormen, deckIds(d).filter(i => formenFelder(V[i])).length) : 0;
   // Grammatikaufgaben reihum auf die Themen verteilen; Mini-Sätze höchstens einmal
   const anteil = {}; let reihum = th.filter(x => x !== 'm16'); let rest = nG;
@@ -2398,7 +2614,7 @@ function abfragePlan(d) {
 }
 const abfrageAnzahl = d => { const p = abfragePlan(d); return p.nV + (p.nF || 0) + p.gram.reduce((a, [, n]) => a + n, 0); };
 const abfrageDauer = d => { const p = abfragePlan(d); const nG = p.gram.reduce((a, [, n]) => a + n, 0); return Math.max(1, Math.ceil((p.nV * 40 + (p.nF || 0) * 60 + nG * CFG.abfrageSekProFrage) / 60)) * 60; };
-const THEMA_ABFRAGE = { b17: 'Adjektive der 3. Deklination: gravis, grandis, illūstris, omnis, singulāris (Form bilden, Form bestimmen – zum Antippen)', a17: 'Adjektive der 3. Deklination (Form bilden, passende Form zum Substantiv wählen, Form bestimmen – zum Antippen)', f16: 'Formen des Relativpronomens (bilden: eintippen · bestimmen: Kasus, Numerus, Genus antippen)', r16: 'Relativpronomen im Satz (Bezugswort finden bzw. das Relativpronomen im Satz bestimmen – zum Antippen; in der Abfrage Sätze aus dem Unterricht, beim Üben andere Sätze)' };
+const THEMA_ABFRAGE = { e17: 'Adjektive der 3. Deklination: alle aus L. 17 (Form bilden, Form bestimmen – zum Antippen)', o17: 'Adjektive der a- und o-Deklination: bonus, magnus, novus, varius, rēgius, miser (Form bilden, Form bestimmen – zum Antippen)', b17: 'Adjektive der 3. Deklination: gravis, grandis, illūstris, omnis, singulāris (Form bilden, Form bestimmen – zum Antippen)', a17: 'Adjektive der 3. Deklination (Form bilden, passende Form zum Substantiv wählen, Form bestimmen – zum Antippen)', f16: 'Formen des Relativpronomens (bilden: eintippen · bestimmen: Kasus, Numerus, Genus antippen)', r16: 'Relativpronomen im Satz (Bezugswort finden bzw. das Relativpronomen im Satz bestimmen – zum Antippen; in der Abfrage Sätze aus dem Unterricht, beim Üben andere Sätze)' };
 function abfrageZusammenstellen(d, probe) {
   const p = abfragePlan(d); const gram = [];
   p.gram.forEach(([th, n]) => { const ids = shuffle(th === 'r16' && !probe ? ABFRAGE_SAETZE : THEMEN[th].ids); for (let i = 0; i < n; i++) { const id = ids[i % ids.length], art = i % 2 ? 'be' : 'ue'; gram.push(id[0] === 'f' ? rpEingabeFrage(+id.slice(1), art) : frageAus(id, art)); } });
@@ -3017,7 +3233,15 @@ const AKT = {
   },
   rundeWeiter() { rundeFrage(); },
   umdrehen() { karteiUmdrehen(); },
-  gewusst(b) { protokoll(SITZ.id, b.dataset.ok === '1'); SITZ.n++; karteiKarte(); },
+  gewusst(b) { kkAntwort(b.dataset.ok === '1', true); },
+  kkTipp() { karteiTipp(); },
+  kkPruefen() { karteiPruefen(); },
+  kkSelbst(b) { kkAntwort(b.dataset.ok === '1', false); },
+  kkWeiter() { karteiKarte(); },
+  kkFrei() { if (SITZ && SITZ.art === 'kartei') { SITZ.frei = true; karteiKarte(); } },
+  kkMalen() { kkMalen(); },
+  kkMalFertig() { kkMalFertig(false); },
+  kkMalLoeschen() { kkMalFertig(true); },
   abfrageStart() { abfrageStart(); },
   abfrageWeiter() { abfrageWeiter(); },
   tippTraining() { tippStarten(); },
